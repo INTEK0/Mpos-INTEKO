@@ -19,6 +19,8 @@ namespace WindowsFormsApp2.Forms
         private void fSaleProfitReport_Load(object sender, EventArgs e)
         {
             var date = DatetimeService.CurrentDateTime;
+            dateEdit1.Properties.MaxDate = date;
+            dateEdit2.Properties.MaxDate = date;
             dateEdit1.DateTime = date;
             dateEdit2.DateTime = date;
             gridView1.OptionsView.ShowColumnHeaders = false;
@@ -56,12 +58,18 @@ namespace WindowsFormsApp2.Forms
                         string SaleQuantity = "SaleQuantity";
                         string TotalPurchaseAmount = "TotalPurchaseAmount";
                         string TotalSaleAmount = "TotalSaleAmount";
+                        string TotalDiscountAmount = "DiscountAmount";
+                        string Tax = "TaxAmount";
                         string Profit = "Profit";
+                        string NetProfit = "NetProfit";
 
                         gridView1.Columns[SaleQuantity].Summary.Clear();
                         gridView1.Columns[TotalPurchaseAmount].Summary.Clear();
                         gridView1.Columns[TotalSaleAmount].Summary.Clear();
+                        gridView1.Columns[TotalDiscountAmount].Summary.Clear();
+                        gridView1.Columns[Tax].Summary.Clear();
                         gridView1.Columns[Profit].Summary.Clear();
+                        gridView1.Columns[NetProfit].Summary.Clear();
 
                         GridColumnSummaryItem quantitySum = new GridColumnSummaryItem
                         {
@@ -84,6 +92,20 @@ namespace WindowsFormsApp2.Forms
                             DisplayFormat = "{0:N2}"
                         };
 
+                        GridColumnSummaryItem discountSum = new GridColumnSummaryItem
+                        {
+                            FieldName = TotalDiscountAmount,
+                            SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                            DisplayFormat = "{0:N2}"
+                        };
+
+                        GridColumnSummaryItem taxSum = new GridColumnSummaryItem
+                        {
+                            FieldName = Tax,
+                            SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                            DisplayFormat = "{0:N2}"
+                        };
+
                         GridColumnSummaryItem profitSum = new GridColumnSummaryItem
                         {
                             FieldName = Profit,
@@ -91,10 +113,20 @@ namespace WindowsFormsApp2.Forms
                             DisplayFormat = "{0:N2}"
                         };
 
+                        GridColumnSummaryItem netprofitSum = new GridColumnSummaryItem
+                        {
+                            FieldName = NetProfit,
+                            SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                            DisplayFormat = "{0:N2}"
+                        };
+
                         gridView1.Columns[SaleQuantity].Summary.Add(quantitySum);
                         gridView1.Columns[TotalPurchaseAmount].Summary.Add(purchasekSum);
                         gridView1.Columns[TotalSaleAmount].Summary.Add(saleSum);
+                        gridView1.Columns[TotalDiscountAmount].Summary.Add(discountSum);
+                        gridView1.Columns[Tax].Summary.Add(taxSum);
                         gridView1.Columns[Profit].Summary.Add(profitSum);
+                        gridView1.Columns[NetProfit].Summary.Add(netprofitSum);
                     }
                 }
             }
@@ -106,7 +138,12 @@ namespace WindowsFormsApp2.Forms
 
         private void gridView1_RowCountChanged(object sender, EventArgs e)
         {
-            gridView1.GroupPanelText = $"Satış sayı: {gridView1.RowCount}";
+            gridView1.GroupPanelText = $"Sətir sayı: {gridView1.RowCount}";
+        }
+
+        private void dateEdit1_EditValueChanged(object sender, EventArgs e)
+        {
+            dateEdit2.Properties.MinDate = dateEdit1.DateTime;
         }
     }
 }

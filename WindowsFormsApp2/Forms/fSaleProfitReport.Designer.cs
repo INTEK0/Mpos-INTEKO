@@ -47,11 +47,15 @@
             this.gridColumn16 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn15 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn8 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn19 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn9 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn17 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn10 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn11 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn12 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn13 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn18 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.gridColumn20 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn14 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl1)).BeginInit();
@@ -126,6 +130,7 @@
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.dateEdit1.Size = new System.Drawing.Size(172, 32);
             this.dateEdit1.TabIndex = 9;
+            this.dateEdit1.EditValueChanged += new System.EventHandler(this.dateEdit1_EditValueChanged);
             // 
             // simpleButton1
             // 
@@ -198,11 +203,15 @@
             this.gridColumn16,
             this.gridColumn15,
             this.gridColumn8,
+            this.gridColumn19,
             this.gridColumn9,
+            this.gridColumn17,
             this.gridColumn10,
             this.gridColumn11,
             this.gridColumn12,
             this.gridColumn13,
+            this.gridColumn18,
+            this.gridColumn20,
             this.gridColumn14});
             this.gridView1.DetailHeight = 431;
             this.gridView1.GridControl = this.gridControl1;
@@ -328,6 +337,15 @@
             this.gridColumn8.VisibleIndex = 9;
             this.gridColumn8.Width = 67;
             // 
+            // gridColumn19
+            // 
+            this.gridColumn19.Caption = "VERGİ DƏRƏCƏSİ";
+            this.gridColumn19.FieldName = "TaxName";
+            this.gridColumn19.Name = "gridColumn19";
+            this.gridColumn19.OptionsColumn.AllowEdit = false;
+            this.gridColumn19.Visible = true;
+            this.gridColumn19.VisibleIndex = 10;
+            // 
             // gridColumn9
             // 
             this.gridColumn9.Caption = "ALIŞ QİYMƏTİ";
@@ -337,8 +355,19 @@
             this.gridColumn9.Name = "gridColumn9";
             this.gridColumn9.OptionsColumn.AllowEdit = false;
             this.gridColumn9.Visible = true;
-            this.gridColumn9.VisibleIndex = 10;
+            this.gridColumn9.VisibleIndex = 11;
             this.gridColumn9.Width = 83;
+            // 
+            // gridColumn17
+            // 
+            this.gridColumn17.Caption = "ENDİRİM MƏBLƏĞİ";
+            this.gridColumn17.DisplayFormat.FormatString = "N2";
+            this.gridColumn17.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.gridColumn17.FieldName = "DiscountAmount";
+            this.gridColumn17.Name = "gridColumn17";
+            this.gridColumn17.OptionsColumn.AllowEdit = false;
+            this.gridColumn17.Visible = true;
+            this.gridColumn17.VisibleIndex = 13;
             // 
             // gridColumn10
             // 
@@ -350,7 +379,7 @@
             this.gridColumn10.OptionsColumn.AllowEdit = false;
             this.gridColumn10.OptionsFilter.AllowFilter = false;
             this.gridColumn10.Visible = true;
-            this.gridColumn10.VisibleIndex = 11;
+            this.gridColumn10.VisibleIndex = 12;
             this.gridColumn10.Width = 83;
             // 
             // gridColumn11
@@ -377,7 +406,7 @@
             this.gridColumn12.OptionsFilter.AllowAutoFilter = false;
             this.gridColumn12.OptionsFilter.AllowFilter = false;
             this.gridColumn12.Visible = true;
-            this.gridColumn12.VisibleIndex = 12;
+            this.gridColumn12.VisibleIndex = 14;
             this.gridColumn12.Width = 90;
             // 
             // gridColumn13
@@ -391,19 +420,41 @@
             this.gridColumn13.OptionsFilter.AllowAutoFilter = false;
             this.gridColumn13.OptionsFilter.AllowFilter = false;
             this.gridColumn13.Visible = true;
-            this.gridColumn13.VisibleIndex = 13;
+            this.gridColumn13.VisibleIndex = 15;
             this.gridColumn13.Width = 119;
+            // 
+            // gridColumn18
+            // 
+            this.gridColumn18.Caption = "VERGİ MƏBLƏĞİ";
+            this.gridColumn18.DisplayFormat.FormatString = "N2";
+            this.gridColumn18.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.gridColumn18.FieldName = "TaxAmount";
+            this.gridColumn18.Name = "gridColumn18";
+            this.gridColumn18.OptionsColumn.AllowEdit = false;
+            this.gridColumn18.Visible = true;
+            this.gridColumn18.VisibleIndex = 16;
+            // 
+            // gridColumn20
+            // 
+            this.gridColumn20.Caption = "SATIŞDAN SONRA QALAN VERGİSİZ MƏNFƏƏT";
+            this.gridColumn20.DisplayFormat.FormatString = "N2";
+            this.gridColumn20.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            this.gridColumn20.FieldName = "Profit";
+            this.gridColumn20.Name = "gridColumn20";
+            this.gridColumn20.OptionsColumn.AllowEdit = false;
+            this.gridColumn20.Visible = true;
+            this.gridColumn20.VisibleIndex = 17;
             // 
             // gridColumn14
             // 
-            this.gridColumn14.Caption = "SATIŞDAN SONRA QALAN MƏNFƏƏT";
+            this.gridColumn14.Caption = "SATIŞDAN SONRA QALAN XALİS MƏNFƏƏT";
             this.gridColumn14.DisplayFormat.FormatString = "N2";
             this.gridColumn14.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            this.gridColumn14.FieldName = "Profit";
+            this.gridColumn14.FieldName = "NetProfit";
             this.gridColumn14.Name = "gridColumn14";
             this.gridColumn14.OptionsColumn.AllowEdit = false;
             this.gridColumn14.Visible = true;
-            this.gridColumn14.VisibleIndex = 14;
+            this.gridColumn14.VisibleIndex = 18;
             this.gridColumn14.Width = 90;
             // 
             // fSaleProfitReport
@@ -457,5 +508,9 @@
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn14;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn16;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn15;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn17;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn19;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn18;
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn20;
     }
 }

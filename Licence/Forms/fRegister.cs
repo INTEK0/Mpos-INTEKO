@@ -16,19 +16,21 @@ namespace Licence.Forms
     public partial class fRegister : DevExpress.XtraEditors.XtraForm
     {
         LocalDateTimeService dateTimeService = new LocalDateTimeService();
-        IGuidKeyService guidKeyService;
+        private readonly DeviceIdService _deviceIdService;
+        //IGuidKeyService guidKeyService;
 
         public fRegister()
         {
             InitializeComponent();
+            _deviceIdService = new DeviceIdService();
         }
 
         private void fRegister_Load(object sender, EventArgs e)
         {
             dateRegister.DateTime = dateTimeService.Current;
-
-            guidKeyService = new GuidGeneratorService();
-            tLicenceKey.Text = guidKeyService.CurrentString;
+           
+            //guidKeyService = new GuidGeneratorService();
+            tLicenceKey.Text = _deviceIdService.GetOrCreateDeviceId();
 
             TerminalDataLoad();
         }
@@ -50,10 +52,6 @@ namespace Licence.Forms
             {
                 case "Copy":
                     Clipboard.SetText(tLicenceKey.Text);
-                    break;
-                case "NewKey":
-                    guidKeyService = new GuidGeneratorService();
-                    tLicenceKey.Text = guidKeyService.CurrentString;
                     break;
             }
         }

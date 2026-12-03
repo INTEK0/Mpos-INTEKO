@@ -287,7 +287,7 @@ namespace WindowsFormsApp2
                             using (SqlConnection con = new SqlConnection(DbHelpers.CurrentConnectionString))
                             {
                                 con.Open();
-                                //string query = $@"select BARKOD from [MAL_ALISI_DETAILS] where [MAL_ALISI_DETAILS_ID]={kod}";
+                                //string query = $@"select BARKOD, MAL_ALISI_DETAILS_ID from [MAL_ALISI_DETAILS] where [MAL_ALISI_DETAILS_ID]={kod}";
                                 string query = $@"SELECT TOP 1 BARKOD,MAL_ALISI_DETAILS_ID 
 FROM MAL_ALISI_DETAILS 
 WHERE BARKOD IN (SELECT BARKOD FROM MAL_ALISI_DETAILS WHERE MAL_ALISI_DETAILS_ID = {kod})

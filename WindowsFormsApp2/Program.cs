@@ -20,7 +20,10 @@ namespace WindowsFormsApp2
 {
     static class Program
     {
-        private static readonly string _licenceKey = LicenseService.Instance.GetLicenceKey();
+        private static readonly DeviceIdService _deviceIdService = new DeviceIdService();
+
+        //private static readonly string _licenceKey = LicenseService.Instance.GetLicenceKey();
+        private static readonly string _licenceKey = _deviceIdService.GetOrCreateDeviceId();
         [DllImport("user32.dll")]
         private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
 
@@ -82,21 +85,30 @@ namespace WindowsFormsApp2
 
             #region [..Licence..]
 
-            if (string.IsNullOrWhiteSpace(_licenceKey) || _licenceKey is "Yoxdur")
-            {
-                var result = new fRegister().ShowDialog();
+            //if (string.IsNullOrWhiteSpace(_licenceKey) || _licenceKey is "Yoxdur")
+            //{
+            //    var result = new fRegister().ShowDialog();
 
-                if (result == DialogResult.OK)
-                {
-                    Application.Restart();
-                }
-                return;
-            }
+            //    if (result == DialogResult.OK)
+            //    {
+            //        Application.Restart();
+            //    }
+            //    return;
+            //}
 
 
             if (Licence.Helpers.FormHelpers.HasInternetConnection())
             {
                 var user = LicenseService.Instance.RequestKeyControl(_licenceKey).Result;
+
+                if (user is null)
+                {
+                    var result = new fRegister().ShowDialog();
+
+                    if (result == DialogResult.OK)
+                        Application.Restart();
+
+                }
                 if (user == null || !user.IsActive || !LicenseService.Instance.LicenceExpireDateControl(user))
                 {
                     Application.Run(new fDeactive(user));

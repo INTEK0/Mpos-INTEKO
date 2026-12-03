@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using DevExpress.XtraGrid;
+using Microsoft.Win32;
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -54,6 +55,50 @@ namespace WindowsFormsApp2
                     gridView1.OptionsView.ShowColumnHeaders = true;
                     gridControl1.DataSource = dt;
                     gridView1.BestFitColumns();
+
+
+                    string totalAmount = "CƏM ÖDƏNİŞ";
+                    string quantityAmount = "MİQDARI";
+                    string dicountAmount = "ENDİRİM AZN";
+                    string taxAmount = "VERGİ %";
+
+                    gridView1.Columns[totalAmount].Summary.Clear();
+                    gridView1.Columns[quantityAmount].Summary.Clear();
+                    gridView1.Columns[dicountAmount].Summary.Clear();
+                    gridView1.Columns[taxAmount].Summary.Clear();
+
+                    GridColumnSummaryItem totalColumn = new GridColumnSummaryItem
+                    {
+                        FieldName = totalAmount,
+                        SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                        DisplayFormat = "{0:N2}"
+                    };
+
+                    GridColumnSummaryItem quantityColumn = new GridColumnSummaryItem
+                    {
+                        FieldName = quantityAmount,
+                        SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                        DisplayFormat = "{0:N2}"
+                    };
+
+                    GridColumnSummaryItem dicountColumn = new GridColumnSummaryItem
+                    {
+                        FieldName = dicountAmount,
+                        SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                        DisplayFormat = "{0:N2}"
+                    };
+
+                    GridColumnSummaryItem taxColumn = new GridColumnSummaryItem
+                    {
+                        FieldName = taxAmount,
+                        SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                        DisplayFormat = "{0:N2}"
+                    };
+
+                    gridView1.Columns[totalAmount].Summary.Add(totalColumn);
+                    gridView1.Columns[quantityAmount].Summary.Add(quantityColumn);
+                    gridView1.Columns[dicountAmount].Summary.Add(dicountColumn);
+                    gridView1.Columns[taxAmount].Summary.Add(taxColumn);
                 }
             }
             catch (Exception e)

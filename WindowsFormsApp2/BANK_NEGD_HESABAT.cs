@@ -1,4 +1,5 @@
 ﻿using DevExpress.XtraEditors;
+using DevExpress.XtraGrid;
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -43,6 +44,49 @@ namespace WindowsFormsApp2
                     DataTable dt = new DataTable();
                     da.Fill(dt);
                     gridControl1.DataSource = dt;
+
+                    string cashAmount = "Cash";
+                    string cardAmount = "Card";
+                    string bankAmount = "Bank";
+                    string creditAmount = "Credit";
+
+                    gridView1.Columns[cashAmount].Summary.Clear();
+                    gridView1.Columns[cardAmount].Summary.Clear();
+                    gridView1.Columns[bankAmount].Summary.Clear();
+                    gridView1.Columns[creditAmount].Summary.Clear();
+
+                    GridColumnSummaryItem cashColumn = new GridColumnSummaryItem
+                    {
+                        FieldName = cashAmount,
+                        SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                        DisplayFormat = "{0:N2}"
+                    };
+
+                    GridColumnSummaryItem cardColumn = new GridColumnSummaryItem
+                    {
+                        FieldName = cardAmount,
+                        SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                        DisplayFormat = "{0:N2}"
+                    };
+
+                    GridColumnSummaryItem bankColumn = new GridColumnSummaryItem
+                    {
+                        FieldName = bankAmount,
+                        SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                        DisplayFormat = "{0:N2}"
+                    };
+
+                    GridColumnSummaryItem creditColumn = new GridColumnSummaryItem
+                    {
+                        FieldName = creditAmount,
+                        SummaryType = DevExpress.Data.SummaryItemType.Sum,
+                        DisplayFormat = "{0:N2}"
+                    };
+
+                    gridView1.Columns[cashAmount].Summary.Add(cashColumn);
+                    gridView1.Columns[cardAmount].Summary.Add(cardColumn);
+                    gridView1.Columns[bankAmount].Summary.Add(bankColumn);
+                    gridView1.Columns[creditAmount].Summary.Add(creditColumn);
                 }
             }
             catch (Exception e)

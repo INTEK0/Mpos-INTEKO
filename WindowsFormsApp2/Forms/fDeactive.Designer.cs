@@ -72,6 +72,7 @@
             // 
             // lProductID
             // 
+            this.lProductID.AllowHtmlString = true;
             this.lProductID.Appearance.Font = new System.Drawing.Font("Century Gothic", 14F);
             this.lProductID.Appearance.ForeColor = System.Drawing.Color.Black;
             this.lProductID.Appearance.Options.UseFont = true;

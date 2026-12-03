@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using Licence.Services;
@@ -8,12 +9,14 @@ namespace WindowsFormsApp2.Forms
 {
     public partial class fDeactive : DevExpress.XtraEditors.XtraForm
     {
+        private readonly DeviceIdService _deviceIdService;
         private static readonly string _licenceKey = LicenseService.Instance.GetLicenceKey();
         private Licence.Entities.User _user = null;
         private int hiddenPanel = 1;
         public fDeactive(Licence.Entities.User user)
         {
             InitializeComponent();
+            _deviceIdService = new DeviceIdService();
             _user = user;
         }
 
@@ -38,10 +41,9 @@ namespace WindowsFormsApp2.Forms
             }
             catch (Exception)
             {
-
                 throw;
             }
-            finally {  Cursor.Current = Cursors.Default; }
+            finally { Cursor.Current = Cursors.Default; }
 
         }
 
@@ -53,9 +55,16 @@ namespace WindowsFormsApp2.Forms
         private void ErrorMesssage()
         {
             bool licenceDateResult = LicenseService.Instance.LicenceExpireDateControl(_user);
+            if (_user is null)
+            {
+                lMessage.Text = "Lisenziya açarı sisteminizə tətbiq olunmamışdır. Bununla bağlı <b>(055-206-23-66)</b> nömrəsi ilə əlaqə saxlayın.";
+                return;
+            }
+
+
             if (!licenceDateResult)
             {
-                lMessage.Text = $"Lisenziya müddəti {_user.LicenceExpireDate.ToString("dd.MM.yyyy")} tarixində bitmişdir.\nƏtraflı məlumat üçün <b>(055-206-23-66)</b> nömrəsi ilə əlaqə saxlayın.";
+                lMessage.Text = $"Lisenziya müddəti {_user?.LicenceExpireDate.ToString("dd.MM.yyyy")} tarixində bitmişdir.\nƏtraflı məlumat üçün <b>(055-206-23-66)</b> nömrəsi ilə əlaqə saxlayın.";
                 return;
             }
             else
@@ -90,8 +99,11 @@ namespace WindowsFormsApp2.Forms
         private void fDeactive_Load(object sender, EventArgs e)
         {
             Licence.Services.LicenseService.Instance.Stop();
-            lProductID.Text = "ID: " + Registry.CurrentUser.OpenSubKey("Mpos").GetValue("ProductID").ToString();
-            lVersion.Text = $"Version: {Application.ProductVersion}";
+            //lProductID.Text = "Cihaz ID: " + Registry.CurrentUser.OpenSubKey("Mpos").GetValue("ProductID").ToString();
+            lProductID.Text = $"<b>Cihaz ID :</b> {_deviceIdService.GetOrCreateDeviceId()}";
+            var version = Assembly.GetExecutingAssembly().GetName().Version;
+            //lVersion.Text = $"Version: {Application.ProductVersion}";
+            lVersion.Text = version != null ? $"Versiya: {version}" : "Versiya : -";
             ErrorMesssage();
         }
     }

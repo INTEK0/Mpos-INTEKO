@@ -32,9 +32,11 @@ namespace WindowsFormsApp2
     public partial class MAINSCRRENS : DevExpress.XtraBars.FluentDesignSystem.FluentDesignForm
     {
         private string RrnFilePath => Path.Combine(Application.StartupPath, "BankTTNM.txt");
+        private readonly DeviceIdService _deviceIdService;
         public MAINSCRRENS()
         {
             InitializeComponent();
+            _deviceIdService = new DeviceIdService();
             GridPanelText(gridLogs);
         }
 
@@ -513,9 +515,42 @@ FROM[terazimalzeme]";
             //lLicenceExpireDate.ForeColor = Color.Black;
             //return;
 
+            //if (Licence.Helpers.FormHelpers.HasInternetConnection())
+            //{
+
+            //    var licenceUser = await LicenseService.Instance.RequestKeyControl(LicenseService.Instance.GetLicenceKey());
+            //    if (licenceUser is null)
+            //    {
+            //        lLicenceExpireDate.Text = "-";
+            //        lLicenceExpireDate.ForeColor = Color.Black;
+            //    }
+            //    else
+            //    {
+            //        DateTime expireDate = licenceUser.LicenceExpireDate.Date;
+            //        lLicenceExpireDate.Text = expireDate.ToString("dd.MM.yyyy");
+            //        lExpireDate.Text = expireDate.ToString("dd.MM.yyyy");
+
+            //        int daysRemaining = (expireDate - DateTime.Today).Days;
+
+            //        if (daysRemaining <= 2)
+            //            lLicenceExpireDate.ForeColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Danger;
+            //        else if (daysRemaining <= 7)
+            //            lLicenceExpireDate.ForeColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Warning;
+            //        else
+            //            lLicenceExpireDate.ForeColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Success;
+
+            //        lLicenceExpireDate.ToolTip = $"Lisenziyanın bitmə müddətinə {daysRemaining} gün qalıb";
+            //        lExpireDate.ToolTip = $"Lisenziyanın bitmə müddətinə {daysRemaining} gün qalıb";
+
+            //        if (daysRemaining <= 7)
+            //            LicenceNotificationMessage(daysRemaining);
+            //    }
+            //}
+
             if (Licence.Helpers.FormHelpers.HasInternetConnection())
             {
-                var licenceUser = await LicenseService.Instance.RequestKeyControl(LicenseService.Instance.GetLicenceKey());
+
+                var licenceUser = await LicenseService.Instance.RequestKeyControl(_deviceIdService.GetOrCreateDeviceId());
                 if (licenceUser is null)
                 {
                     lLicenceExpireDate.Text = "-";
