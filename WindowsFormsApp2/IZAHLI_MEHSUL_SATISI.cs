@@ -26,10 +26,14 @@ namespace WindowsFormsApp2
         private void IZAHLI_MEHSUL_SATISI_Load(object sender, EventArgs e)
         {
             ClinicModuleShow();
+
             DateTime dateTime = DatetimeService.CurrentDateTime;
 
             dateEdit3.DateTime = dateTime;
             dateEdit4.DateTime = dateTime;
+            
+            dateEdit3.Properties.MaxDate = dateTime;
+            dateEdit4.Properties.MaxDate = dateTime;
             gridView1.OptionsView.ShowColumnHeaders = false;
         }
 
@@ -120,6 +124,11 @@ namespace WindowsFormsApp2
                 colCustomer.Visible = false;
                 colDoctor.Visible = false;
             }
+        }
+
+        private void dateEdit3_EditValueChanged(object sender, EventArgs e)
+        {
+            dateEdit4.Properties.MinDate = dateEdit3.DateTime;
         }
     }
 }

@@ -874,8 +874,8 @@ WHERE pl.emeliyyat_nomre = '{refundData.ProccessNo}'";
             {
                 parentDocumentId = fiskallID,
                 documentUUID = UUIDGenerateService.UUID,
-                cashPayment = cash,
-                cardPayment = card,
+                cashPayment = refundData.PayType is PayType.Cash ? items.Sum(x => x.salePrice * x.quantity) : 0,
+                cardPayment = refundData.PayType is PayType.Card ? items.Sum(x => x.salePrice * x.quantity) : 0,
                 items = items,
                 moneyBackType = 0,
                 cashierName = refundData.Cashier,
@@ -885,7 +885,7 @@ WHERE pl.emeliyyat_nomre = '{refundData.ProccessNo}'";
 
             if (card > 0 && UserCacheService.Terminal?.BankName == "PAX A35")
             {
-                data.sum = card + cash;
+                data.sum = items.Sum(x=> x.salePrice * x.quantity);
                 data.isSendCardPayment = true;
                 data.rrn = string.IsNullOrWhiteSpace(refundData.Rrn) ? null : refundData.Rrn;
                 data.transactionId = string.IsNullOrWhiteSpace(refundData.BankTransactionId) ? null : refundData.BankTransactionId;

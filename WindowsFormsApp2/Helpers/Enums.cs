@@ -58,8 +58,10 @@ namespace WindowsFormsApp2.Helpers
             medium,
             [Description("60x40")]
             maximum,
-            [Description("ÜFÜQİ 60x40 (Geyim mağazası üçün)")]
-            maximumTextile
+            [Description("80x40")]
+            priceLabel80x40,
+            [Description("ÜFÜQİ 60x40")]
+            maximumTextile,
         }
 
         public enum BarcodeType

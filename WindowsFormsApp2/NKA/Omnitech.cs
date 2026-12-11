@@ -605,7 +605,7 @@ WHERE user_id = {UserCacheService.User.Id}";
 
         }
 
-        public static bool Prepayment(DTOs.SalesDto salesData /*string ipAddress, string token, string proccessNo, decimal total, decimal cash, decimal card, decimal incomingSum, string cashier, Customer customer, Doctor doctor, string rrn = ""*/)
+        public static bool Prepayment(SalesDto salesData /*string ipAddress, string token, string proccessNo, decimal total, decimal cash, decimal card, decimal incomingSum, string cashier, Customer customer, Doctor doctor, string rrn = ""*/)
         {
             if (string.IsNullOrWhiteSpace(salesData.AccessToken))
             {
@@ -838,7 +838,7 @@ WHERE user_id = {Properties.Settings.Default.UserID}";
             }
         }
 
-        public static bool PrepaymentSale(DTOs.SalesDto salesData, decimal pos_satis_main_id)
+        public static bool PrepaymentSale(SalesDto salesData, decimal pos_satis_main_id)
         {
             if (string.IsNullOrWhiteSpace(salesData.AccessToken))
             {
@@ -1140,7 +1140,7 @@ case A.VERGI_DERECESI
             }
         }
 
-        public static bool Refund(DTOs.RefundDto refundDto, SqlConnection con, SqlTransaction transaction)
+        public static bool Refund(RefundDto refundDto, SqlConnection con, SqlTransaction transaction)
         {
             if (string.IsNullOrWhiteSpace(refundDto.AccessToken))
             {
@@ -1319,8 +1319,8 @@ ORDER BY pg.pos_gaytarma_manual_id DESC;";
             Data data = new Data
             {
                 sum = totalSum,
-                cashSum = (refundDto.PayType == PayType.Cash) ? totalSum : 0,
-                cashlessSum = (refundDto.PayType == PayType.Card) ? totalSum : 0,
+                cashSum = refundDto.PayType == PayType.Cash ? totalSum : 0,
+                cashlessSum = refundDto.PayType == PayType.Card ? totalSum : 0,
                 cashier = refundDto.Cashier,
                 vatAmounts = vatAmounts,
                 items = items,

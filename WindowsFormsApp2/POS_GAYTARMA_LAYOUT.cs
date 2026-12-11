@@ -5,15 +5,19 @@ using System.Data.SqlClient;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.IO;
+using System.Linq;
 using System.Net;
+using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DevExpress.DashboardCommon;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraMap.Native;
 using Microsoft.Win32;
 using Newtonsoft.Json;
 using RestSharp;
@@ -25,6 +29,7 @@ using WindowsFormsApp2.Helpers.DB;
 using WindowsFormsApp2.Helpers.Messages;
 using WindowsFormsApp2.NKA;
 using WindowsFormsApp2.Services;
+using static DTOs;
 using static WindowsFormsApp2.Helpers.Enums;
 using static WindowsFormsApp2.Helpers.FormHelpers;
 using static WindowsFormsApp2.POS_LAYOUT_NEW;
@@ -1385,12 +1390,173 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
 
         }
 
-        public void xprinter_gaytarma()
+        private void xprinter_gaytarma()
         {
-            PrintTest();
-            textEdit1.Text = DbProsedures.GET_RefundProccessNo();
-            gridControl1.RefreshDataSource();
+
         }
+
+
+        #region Xprinter Qaytarma
+
+        private void XprinterRefund(SqlConnection con = null, SqlTransaction transaction = null)
+        {
+            PrintDocument pd = new PrintDocument();
+            pd.DefaultPageSettings.PaperSize = pd.PrinterSettings.DefaultPageSettings.PaperSize;
+            pd.PrintPage += (s, e) => pd_PrintPage(s, e, con, transaction);
+            pagesCount = 1;
+            pd.Print();
+        }
+
+        private void pd_PrintPage(object sender, PrintPageEventArgs e, SqlConnection con = null, SqlTransaction transaction = null)
+        {
+            if (con is null)
+            {
+                con = new SqlConnection(DbHelpers.CurrentConnectionString);
+                transaction = con.BeginTransaction();
+            }
+
+            if (con.State != ConnectionState.Open)
+                con.Open();
+
+            Font font = new System.Drawing.Font("Times New Roman", 7f);
+            Font font2 = new System.Drawing.Font("Times New Roman", 8.75f, FontStyle.Bold);
+            Font font4 = new System.Drawing.Font("Times New Roman", 10f, FontStyle.Bold);
+            Font font3 = new System.Drawing.Font("Times New Roman", 8.75f);
+            Font company = new System.Drawing.Font("Times New Roman", 10f);
+            Font f8 = new System.Drawing.Font("Times New Roman", 7.5f, FontStyle.Bold);
+            Font f9 = new System.Drawing.Font("Times New Roman", 9f, FontStyle.Bold);
+            string tutar = "";
+            string nagd = "";
+            string kart = "";
+
+
+            int offset = 170;
+            int offset2 = 10;
+            int m = 0;
+            int n = 20;
+
+            string receipNo = string.Concat(Guid.NewGuid().ToString("N").Where(char.IsDigit).Take(12));
+
+            decimal ssuma46 = 0;
+            //string query4 = $"SELECT round(SUM(tutar),2) as tut262  from (SELECT    SUM( (M.say)*[satis_giymet]) as tutar, SUM((M.say)*[satis_giymet])*0.18 as edv FROM  [pos_satis_check_details] AS T,[pos_gaytarma_manual] AS M  WHERE T.[pos_satis_check_details_id]=M.[pos_satis_check_details] and  m.[emeliyyat_nomre] > '{textEdit1.Text}') z";
+
+            //using (SqlCommand cmd = new SqlCommand(query4, con, transaction))
+            //using (SqlDataReader dr = cmd.ExecuteReader())
+            //{
+            //    while (dr.Read())
+            //    {
+            //        string ssuma2 = dr["tut262"].ToString();
+            //        ssuma46 = ssuma2;
+            //    }
+            //}
+
+
+
+
+
+            string query2 = "SELECT  [pos_satis_check_main_id],[pos_nomre],[fiscal_id],[date_] ,[user_id_] ,[emeliyyat_nomre],[NEGD_] as nagd,[KART_] as kart,[UMUMI_MEBLEG] as odeme ,[json_] ,[fiscalNum],[documentID],(SELECT TOP 1   [COMPANY_NAME]    FROM [COMPANY].[COMPANY]) AS sirket,(SELECT TOP 1   [SIRKET_VOEN]    FROM [COMPANY].[COMPANY]) as voen  FROM [pos_satis_check_main] WHERE[pos_satis_check_main_id] IN(SELECT[pos_satis_check_main_id]   FROM [pos_gaytarma_manual] where [pos_gaytarma_manual_id] =(select max([pos_gaytarma_manual_id]) from [pos_gaytarma_manual]))";// position column from position table
+
+            using (SqlCommand cmd = new SqlCommand(query2, con, transaction))
+            using (SqlDataReader dr = cmd.ExecuteReader())
+            {
+                while (dr.Read())
+                {
+
+
+                    string cash = dr["nagd"].ToString();
+                    string card = dr["kart"].ToString();
+
+                    string tot = dr["odeme"].ToString();
+                    string sirket = dr["sirket"].ToString();
+                    string voen = dr["voen"].ToString();
+
+
+
+                    e.Graphics.DrawString("  " + sirket, company, Brushes.Black, new Point(90, offset2));
+                    e.Graphics.DrawString("VÖEN :" + voen, font3, Brushes.Black, new Point(85, offset2 + 15));
+
+                    e.Graphics.DrawString("Geri Qaytarma Çeki", font4, Brushes.Black, new Point(95, offset2 + 40));
+                    e.Graphics.DrawString("Çek nömrəsi No: " + receipNo, font2, Brushes.Black, new Point(70, offset2 + 55));
+                    e.Graphics.DrawString("Kassir: " + Cashier, font, Brushes.Black, new Point(5, offset2 + 80));
+                    e.Graphics.DrawString("Tarix: " + DatetimeService.CurrentDateString, font, Brushes.Black, new Point(190, offset2 + 80));
+                    e.Graphics.DrawString("Saat: " + DatetimeService.CurrentDateTime.ToString("HH:mm"), font, Brushes.Black, new Point(190, offset2 + 95));
+
+                    e.Graphics.DrawString("*****************************************************", font2, Brushes.Black, new Point(5, offset2 + 110));
+                    e.Graphics.DrawString("Malın adı", f8, Brushes.Black, 5, offset2 + 120);
+                    e.Graphics.DrawString("Miqdar", f8, Brushes.Black, 130, offset2 + 120);
+                    e.Graphics.DrawString("Qiymət", f8, Brushes.Black, 190, offset2 + 120);
+                    e.Graphics.DrawString("Toplam", f8, Brushes.Black, 240, offset2 + 120);
+                    e.Graphics.DrawString("_____________________________________________________", font2, Brushes.Black, new Point(5, offset2 + 130));
+
+                    tutar = tot;
+                    kart = card;
+                    nagd = cash;
+
+                }
+            }
+
+            string query = $@"SELECT
+    md.MEHSUL_ADI AS name,
+    pl.say AS say,
+	CAST(p.satis_giymet - (p.discountAmount / NULLIF(pl.say, 0)) AS DECIMAL(18,3)) AS spr,
+    CAST(pl.say * p.satis_giymet AS DECIMAL(18,3)) AS tutar,
+    p.discountAmount AS discountAmount,
+    CAST((pl.say * p.satis_giymet) - p.discountAmount AS DECIMAL(18,3)) AS tutara
+
+FROM pos_satis_check_details p
+INNER JOIN MAL_ALISI_DETAILS md
+    ON p.mal_alisi_details_id = md.MAL_ALISI_DETAILS_ID
+INNER JOIN pos_gaytarma_manual pl
+    ON p.pos_satis_check_details_id = pl.pos_satis_check_details
+WHERE pl.emeliyyat_nomre = '{textEdit1.Text}'";
+
+            using (SqlCommand cmd = new SqlCommand(query, con, transaction))
+            using (SqlDataReader dr = cmd.ExecuteReader())
+            {
+                while (dr.Read())
+                {
+                    string name = dr["name"].ToString();
+
+                    string sprice = dr["spr"].ToString();
+                    string qty = dr["say"].ToString();
+
+                    string ssum = dr["tutara"].ToString();
+
+                    ssuma46 += Convert.ToDecimal(dr["tutara"].ToString());
+
+                    e.Graphics.DrawString(name, font, Brushes.Black, new Point(5, offset + m));
+                    e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(qty)), font, Brushes.Black, new Point(130, offset + n));
+                    e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(sprice)), font, Brushes.Black, new Point(190, offset + n));
+                    e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(ssum)), font, Brushes.Black, new Point(240, offset + n));
+
+                    offset += 20;
+                    m += 20;
+                    n += 20;
+
+                }
+            }
+
+            za++;
+            e.HasMorePages = za < pagesCount;
+
+            e.Graphics.DrawString("_____________________________________________________", font2, Brushes.Black, new Point(5, offset + m));
+            e.Graphics.DrawString("YEKUN MƏBLƏĞ:", f9, Brushes.Black, 5, offset + m + 20);
+            e.Graphics.DrawString(String.Format("{0:0.00}", ssuma46), f9, Brushes.Black, new Point(240, offset + m + 20));
+            e.Graphics.DrawString("_____________________________________________________", font2, Brushes.Black, new Point(5, offset + m + 30));
+            e.Graphics.DrawString("*****************************************************", font2, Brushes.Black, new Point(5, offset + m + 50));
+            e.Graphics.DrawString("Ödəniş növü", f8, Brushes.Black, 5, offset + m + 65);
+            e.Graphics.DrawString("Nağdsız:", f8, Brushes.Black, 5, offset + m + 80);
+            e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(kart)), f8, Brushes.Black, 240, offset + m + 80);
+            e.Graphics.DrawString("Nağd:", f8, Brushes.Black, 5, offset + m + 90);
+            e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(ssuma46)), f8, Brushes.Black, 240, offset + m + 90);
+            e.Graphics.DrawString("Ödənilib nağd:", f8, Brushes.Black, 5, offset + m + 100);
+            e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(ssuma46)), f8, Brushes.Black, 240, offset + m + 100);
+            e.Graphics.DrawString("Qalıq qaytarılıb nağd:", f8, Brushes.Black, 5, offset + m + 110);
+            e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(0.00)), f8, Brushes.Black, 240, offset + m + 110);
+        }
+
+        #endregion
+
 
         private void PrintTest()
         {
@@ -1407,14 +1573,6 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
 
             pagesCount = 1;
 
-
-
-            PrintDialog PrintDialog1 = new PrintDialog();
-
-
-            PrintDialog1.Document = pd;
-
-            DialogResult result = PrintDialog1.ShowDialog();
             pd.Print();
         }
 
@@ -1443,7 +1601,7 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
             SqlCommand cmd4 = new SqlCommand();
             conn4.ConnectionString = Properties.Settings.Default.SqlCon;
             conn4.Open();
-            string query4 = "SELECT round(SUM(tutar),2) as tut262  from (SELECT    SUM( (M.say)*[satis_giymet]) as tutar, SUM((M.say)*[satis_giymet])*0.18 as edv FROM  [pos_satis_check_details] AS T,[pos_gaytarma_manual] AS M  WHERE T.[pos_satis_check_details_id]=M.[pos_satis_check_details] and  m.[pos_gaytarma_manual_id] > " + textBox2.Text + ") z";
+            string query4 = "SELECT round(SUM(tutar),2) as tut262  from (SELECT    SUM( (M.say)*[satis_giymet]) as tutar, SUM((M.say)*[satis_giymet])*0.18 as edv FROM  [pos_satis_check_details] AS T,[pos_gaytarma_manual] AS M  WHERE T.[pos_satis_check_details_id]=M.[pos_satis_check_details] and  m.[pos_gaytarma_manual_id] > '" + 11011 + "') z";
 
             cmd4.Connection = conn4;
             cmd4.CommandText = query4;
@@ -1893,6 +2051,7 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
         {
             Cursor.Current = Cursors.WaitCursor;
             decimal fr;
+            string fiscalId = "0"; //Xprinterlər üçün nəzərdə tutulub. 994 ilə başlayan kodu almaq üçün
             bool isSuccess = false;
 
             if (gridView1.SelectedRowsCount == 0)
@@ -1928,6 +2087,7 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
                                 {
                                     DataRow row = gridView1.GetDataRow(i);
                                     fr = Convert.ToDecimal(row["QAYTARILACAQ MİQDAR"]);
+                                    fiscalId = row["fiscal_id"].ToString();
 
                                     var posRefund = new DatabaseClasses.PosRefund
                                     {
@@ -1947,6 +2107,14 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
                                 }
                                 string documentUUID = UUIDGenerateService.UUID;
 
+
+                                if (fiscalId.StartsWith("994"))
+                                {
+                                    XprinterRefund(con, transaction);
+                                    isSuccess = true;
+                                    goto Final;
+                                }
+
                                 switch (lModel.Text)
                                 {
                                     case "1":
@@ -1958,6 +2126,7 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
                                             ProccessNo = textEdit1.Text,
                                             PayType = type,
                                         }, con, transaction);
+
                                         break; /*SUNMI*/
                                     case "2":
                                         isSuccess = AzSmart.Refund(lIpAddress.Text, lMerchantId.Text, Cashier, textEdit1.Text);
@@ -1976,24 +2145,8 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
 
                                         break; /*OMNITECH*/
                                     case "4":
-                                        using (SqlConnection connection = new SqlConnection(DbHelpers.CurrentConnectionString))
-                                        {
-                                            connection.Open();
-                                            string query = $"SELECT MAX([pos_gaytarma_manual_id]) as ids4 FROM [pos_gaytarma_manual] WHERE user_id_ = {Properties.Settings.Default.UserID}";
-                                            using (SqlCommand cmd = new SqlCommand(query, connection))
-                                            {
-                                                using (SqlDataReader dr = cmd.ExecuteReader())
-                                                {
-                                                    while (dr.Read())
-                                                    {
-                                                        string datakontrol = dr["ids4"].ToString();
-                                                        textBox2.Text = datakontrol;
-                                                    }
-                                                }
-                                            }
-                                        }
-
-                                        xprinter_gaytarma();
+                                        XprinterRefund(con, transaction);
+                                        isSuccess = true;
                                         break; /*XPRINTER*/
                                     case "5":
                                         switch (type)
@@ -2055,6 +2208,8 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
                                         }
                                         break; /*EKASSAM*/
                                 }
+
+                                Final:
 
                                 if (isSuccess)
                                 {
@@ -2209,26 +2364,11 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
                                             PayType = type,
                                         }, con, transaction);
                                         break; /*OMNITECH*/
-                                    case "4":
-                                        using (SqlConnection connection = new SqlConnection(DbHelpers.CurrentConnectionString))
-                                        {
-                                            connection.Open();
-                                            string query = $"SELECT MAX([pos_gaytarma_manual_id]) as ids4 FROM [pos_gaytarma_manual] WHERE user_id_ = {Properties.Settings.Default.UserID}";
-                                            using (SqlCommand cmd = new SqlCommand(query, connection))
-                                            {
-                                                using (SqlDataReader dr = cmd.ExecuteReader())
-                                                {
-                                                    while (dr.Read())
-                                                    {
-                                                        string datakontrol = dr["ids4"].ToString();
-                                                        textBox2.Text = datakontrol;
-                                                    }
-                                                }
-                                            }
-                                        }
+                                    //case "4":
+                                       
 
-                                        xprinter_gaytarma();
-                                        break; /*XPRINTER*/
+                                    
+                                    //    break; /*XPRINTER*/
                                     case "5":
                                         switch (type)
                                         {

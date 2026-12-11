@@ -168,22 +168,22 @@ namespace WindowsFormsApp2.Forms
                 tBankSwift.Text = supplier?.BankSwift;
                 bAdd.Text = Enums.GetEnumDescription(Enums.Operation.Update);
 
-                string query = $@"SELECT COUNT(*) from MAL_ALISI_MAIN ma
-inner join COMPANY.TECHIZATCI t ON ma.TECHIZATCI_ID = t.TECHIZATCI_ID
-inner join MAL_ALISI_DETAILS md ON md.MAL_ALISI_MAIN_ID = ma.MAL_ALISI_MAIN_ID
-where ma.TECHIZATCI_ID = {supplier.SupplierID} AND md.IsDeleted = 0";
-                using (SqlConnection con = new SqlConnection(DbHelpers.CurrentConnectionString))
-                using (SqlCommand cmd = new SqlCommand(query,con))
-                {
-                    if (con.State != ConnectionState.Open)
-                        con.Open();
+//                string query = $@"SELECT COUNT(*) from MAL_ALISI_MAIN ma
+//inner join COMPANY.TECHIZATCI t ON ma.TECHIZATCI_ID = t.TECHIZATCI_ID
+//inner join MAL_ALISI_DETAILS md ON md.MAL_ALISI_MAIN_ID = ma.MAL_ALISI_MAIN_ID
+//where ma.TECHIZATCI_ID = {supplier.SupplierID} AND md.IsDeleted = 0";
+//                using (SqlConnection con = new SqlConnection(DbHelpers.CurrentConnectionString))
+//                using (SqlCommand cmd = new SqlCommand(query,con))
+//                {
+//                    if (con.State != ConnectionState.Open)
+//                        con.Open();
 
-                    int count = (int)cmd.ExecuteScalar();
-                    if (count is 0)
-                        tSupplierName.Enabled = true;
-                    else
-                        tSupplierName.Enabled = false;
-                }
+//                    int count = (int)cmd.ExecuteScalar();
+//                    if (count is 0)
+//                        tSupplierName.Enabled = true;
+//                    else
+//                        tSupplierName.Enabled = false;
+//                }
             }
         }
 

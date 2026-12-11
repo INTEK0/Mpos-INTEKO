@@ -101,7 +101,7 @@ namespace WindowsFormsApp2.Forms
             int response = DbProsedures.InsertCustomer(customer);
             if (response >= 0)
             {
-                FormHelpers.Alert($"Müştəri uğurla yaradıldı", Enums.MessageType.Success);
+                FormHelpers.Alert("Müştəri uğurla yaradıldı", Enums.MessageType.Success);
                 FormHelpers.Log($"{tNameSurname.Text} müştərisi yaradıldı");
                 Clear();
                 tProccessNo.Text = DbProsedures.GET_CustomerProccessNo();
@@ -114,7 +114,7 @@ namespace WindowsFormsApp2.Forms
 
             string fullName = tNameSurname.Text.Trim();
             string[] nameParts = fullName.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            if (nameParts.Length >= 3)
+            if (nameParts.Length >= 2)
             {
                 name = nameParts[0];
                 surname = nameParts[1];

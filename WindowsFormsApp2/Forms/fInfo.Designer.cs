@@ -55,6 +55,7 @@
             this.pictureEdit1.Properties.Appearance.BackColor = System.Drawing.Color.Transparent;
             this.pictureEdit1.Properties.Appearance.Options.UseBackColor = true;
             this.pictureEdit1.Properties.NullText = "Logo";
+            this.pictureEdit1.Properties.ReadOnly = true;
             this.pictureEdit1.Properties.ShowEditMenuItem = DevExpress.Utils.DefaultBoolean.False;
             this.pictureEdit1.Properties.ShowMenu = false;
             this.pictureEdit1.Properties.ShowZoomSubMenu = DevExpress.Utils.DefaultBoolean.False;
@@ -182,6 +183,7 @@
             this.ClientSize = new System.Drawing.Size(488, 246);
             this.Controls.Add(this.pictureEdit1);
             this.Controls.Add(this.panelControl1);
+            this.IconOptions.Image = global::WindowsFormsApp2.Properties.Resources.Mpos_png1;
             this.MaximizeBox = false;
             this.MaximumSize = new System.Drawing.Size(490, 300);
             this.MinimizeBox = false;

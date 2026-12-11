@@ -110,6 +110,7 @@ namespace WindowsFormsApp2
             this.gridView1.OptionsView.ColumnAutoWidth = false;
             this.gridView1.OptionsView.EnableAppearanceEvenRow = true;
             this.gridView1.OptionsView.EnableAppearanceOddRow = true;
+            this.gridView1.OptionsView.ShowFooter = true;
             this.gridView1.OptionsView.ShowIndicator = false;
             // 
             // gridColumn1
@@ -319,6 +320,7 @@ namespace WindowsFormsApp2
             this.dateEdit4.Location = new System.Drawing.Point(190, 16);
             this.dateEdit4.Margin = new System.Windows.Forms.Padding(4);
             this.dateEdit4.Name = "dateEdit4";
+            this.dateEdit4.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.False;
             this.dateEdit4.Properties.Appearance.Font = new System.Drawing.Font("Verdana", 12F);
             this.dateEdit4.Properties.Appearance.Options.UseFont = true;
             this.dateEdit4.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -334,6 +336,7 @@ namespace WindowsFormsApp2
             this.dateEdit3.Location = new System.Drawing.Point(10, 16);
             this.dateEdit3.Margin = new System.Windows.Forms.Padding(4);
             this.dateEdit3.Name = "dateEdit3";
+            this.dateEdit3.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.False;
             this.dateEdit3.Properties.Appearance.Font = new System.Drawing.Font("Verdana", 12F);
             this.dateEdit3.Properties.Appearance.Options.UseFont = true;
             this.dateEdit3.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -342,6 +345,7 @@ namespace WindowsFormsApp2
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.dateEdit3.Size = new System.Drawing.Size(172, 32);
             this.dateEdit3.TabIndex = 9;
+            this.dateEdit3.EditValueChanged += new System.EventHandler(this.dateEdit3_EditValueChanged);
             // 
             // simpleButton3
             // 

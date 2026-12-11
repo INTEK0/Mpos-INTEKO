@@ -16,6 +16,7 @@ using System.Windows.Forms;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Navigation;
 using DevExpress.XtraEditors;
+using DevExpress.XtraGauges.Win.Base;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraReports.UI;
@@ -30,6 +31,8 @@ using WindowsFormsApp2.Helpers.DB;
 using WindowsFormsApp2.Helpers.Messages;
 using WindowsFormsApp2.NKA;
 using WindowsFormsApp2.Reports;
+using WindowsFormsApp2.Services;
+using WindowsFormsApp2.Validations;
 using static WindowsFormsApp2.Helpers.DB.DatabaseClasses;
 using static WindowsFormsApp2.Helpers.DB.DTOs;
 using static WindowsFormsApp2.Helpers.Enums;
@@ -72,8 +75,13 @@ namespace WindowsFormsApp2
             InitializeComponent();
         }
 
+        private CheckButton _lastSelectedButton;
+        private bool _restoringSelection;
         private async void POS_LAYOUT_NEW_Load(object sender, EventArgs e)
         {
+            _lastSelectedButton = chSendToKassa.Checked
+         ? chSendToKassa
+         : chSendToPrinter;
             UUIDGenerateService.Refreshid();
             tUsername.Text = _user?.NameSurname;
             textEdit2.Text = DateTime.Now.ToShortDateString();
@@ -1746,7 +1754,7 @@ group by
 
         private void tDoctor_Properties_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
-           
+
         }
 
         private void bZakazPrint_Click(object sender, EventArgs e)
@@ -2123,7 +2131,7 @@ group by
                 ReadyMessages.ERROR_SERVER_CONNECTION_MESSAGE(e.Message);
             }
         }
-       
+
 
         private async void AzSmartInstallmentSales(string ip, string cashier, decimal total)
         {
@@ -2248,6 +2256,8 @@ group by
             }
         }
 
+
+
         /// <summary>
         /// X HESABAT
         /// </summary>
@@ -2293,6 +2303,11 @@ group by
             {
                 FormHelpers.Alert("Sadəcə NBA kassalarında istifadə olunabilər", MessageType.Info);
             }
+        }
+
+        private void simpleButton1_Click_1(object sender, EventArgs e)
+        {
+            FormHelpers.OpenForm<POS_MEHSUL_AXTARIS>();
         }
 
         private void textBox5_TextChanged(object sender, EventArgs e)
@@ -2513,7 +2528,7 @@ group by
 
                 bool IsSuccess = false;
 
-                //Satışı Xprinterə yönləndirmək üçün
+                // Satışı Xprinterə yönləndirmək üçün
                 if (chSendToPrinter.Visible && chSendToPrinter.Checked)
                 {
                     xprintersales(cash_, card_, umumi_mebleg_, incomingSum);
@@ -2915,10 +2930,7 @@ group by
             }
         }
 
-        private void simpleButton1_Click(object sender, EventArgs e)
-        {
-            FormHelpers.OpenForm<POS_MEHSUL_AXTARIS>();
-        }
+
 
         /// <summary>
         /// TƏKRAR QƏBZ
@@ -2996,10 +3008,10 @@ group by
             int m = 0;
             int n = 20;
 
-            SqlConnection connection = new SqlConnection(Properties.Settings.Default.SqlCon);
+            SqlConnection connection = new SqlConnection(DbHelpers.CurrentConnectionString);
             SqlConnection conn2 = new SqlConnection();
             SqlCommand cmd2 = new SqlCommand();
-            conn2.ConnectionString = Properties.Settings.Default.SqlCon;
+            conn2.ConnectionString = DbHelpers.CurrentConnectionString;
             conn2.Open();
             string query2 = "select round(cashPayment,2) as cashPayment ,round(cardPayment,2) as cardPayment,paidPayment,bonusPayment ,clientName ,header_id,cashPayment +cardPayment as tot,(SELECT TOP 1   [COMPANY_NAME]    FROM [COMPANY].[COMPANY]) AS sirket,(SELECT TOP 1   [SIRKET_VOEN]    FROM [COMPANY].[COMPANY]) as voen from  dbo.header;";
 
@@ -3043,7 +3055,7 @@ group by
 
             SqlConnection conn = new SqlConnection();
             SqlCommand cmd = new SqlCommand();
-            conn.ConnectionString = Properties.Settings.Default.SqlCon;
+            conn.ConnectionString = DbHelpers.CurrentConnectionString;
             conn.Open();
             string query = $"select name,code,ROUND(salePrice,2) as salePrice,ROUND(quantity,2) AS quantity,case  vatType when 1 then '18' when 3 then '0' when 4 then '2' when 5 then '8' else 0 end as vatType,round(quantityType,2) as quantityType,ROUND(salePrice*quantity,2) as ssum from  dbo.item WHERE user_id = {Properties.Settings.Default.UserID};";
 
@@ -3959,69 +3971,22 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
         {
             try
             {
-                SqlConnection conn2 = new SqlConnection(DbHelpers.CurrentConnectionString);
-                SqlCommand cmd2 = new SqlCommand();
-                conn2.Open();
-                string query2 = DbHelpers.GetHeaderDataQuery;
-
-                cmd2.Connection = conn2;
-                cmd2.CommandText = query2;
-
-                SqlDataReader dr2 = cmd2.ExecuteReader();
-
-                while (dr2.Read())
-                {
-                    string cash = dr2["cashPayment"].ToString();
-                    string card = dr2["cardPayment"].ToString();
-                    string bonus = dr2["bonusPayment"].ToString();
-                    string client = dr2["clientName"].ToString();
-                    string paidPayment = dr2["paidPayment"].ToString();
-                    string tot = dr2["tot"].ToString();
-                }
-
-
-                SqlConnection conn = new SqlConnection();
-                SqlCommand cmd = new SqlCommand();
-                conn.ConnectionString = DbHelpers.CurrentConnectionString;
-                conn.Open();
-                string query =
-                    $"select name,code,salePrice,quantity,case  vatType when 1 then '18' when 3 then '0' when 4 then '2' when 5 then '8' else 0 end as vatType,quantityType,salePrice*quantity as ssum from  dbo.item WHERE user_id = {Properties.Settings.Default.UserID};";
-
-                cmd.Connection = conn;
-                cmd.CommandText = query;
-
-                SqlDataReader dr = cmd.ExecuteReader();
-                while (dr.Read())
-                {
-                    string name = dr["name"].ToString();
-                    string code = dr["code"].ToString();
-                    string sprice = dr["salePrice"].ToString();
-                    string qty = dr["quantity"].ToString();
-                    string vat = dr["vatType"].ToString();
-                    string qunit = dr["quantityType"].ToString();
-                    string ssum = dr["ssum"].ToString();
-                }
-
-                if (MessageVisible)
-                {
-                    FormHelpers.Alert(CommonData.SUCCESS_SALES, MessageType.Success);
-                }
-
                 Random rastgele = new Random();
                 int sayi2 = rastgele.Next(1001, 999999999);
                 int sayi4 = rastgele.Next(856, 45465);
                 int sayi3 = rastgele.Next(856321, 7856321);
                 string a2 = sayi2.ToString();
-
+                string receiptNo = $"994{Convert.ToString(sayi2 + sayi4 - sayi3)}";
                 DbProsedures.InsertPosSales(new PosSales
                 {
-                    posNomre = Convert.ToString(sayi2 + sayi4 - sayi3),
-                    longFiskalId = "994" + a2,
+                    posNomre = receiptNo,
+                    longFiskalId = $"994{a2}",
                     proccessNo = textEdit1.Text,
                     cash = cash_,
                     card = card_,
                     total = umumi_mebleg_,
                     salePersonelId = _salePersonnel?.Id,
+                    customerId = _customer?.CustomerID,
                     json = null,
                     shortFiskalId = null
                 });
@@ -4031,7 +3996,10 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
 
                 if (_IsReceipt)
                 {
-                    PrintTest();
+                    PrintTest($"994{Convert.ToString(sayi2 + sayi4 - sayi3)}");
+
+                    if (MessageVisible)
+                        FormHelpers.Alert(CommonData.SUCCESS_SALES, MessageType.Success);
                 }
             }
             catch (Exception e)
@@ -4044,32 +4012,16 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
             }
         }
 
-        private void PrintTest()
+        private void PrintTest(string receiptNo)
         {
             PrintDocument pd = new PrintDocument();
-            PrinterSettings settings = new PrinterSettings();
-            PageSettings pageSettings = new PageSettings(settings);
-            PaperSize paperSize = settings.DefaultPageSettings.PaperSize;
-
-            //pd.PrinterSettings = settings;
-            pd.DefaultPageSettings = new PageSettings();
-            pd.DefaultPageSettings.PaperSize = paperSize;
-            pd.PrintPage += new PrintPageEventHandler(pd_PrintPage);
-
+            pd.DefaultPageSettings.PaperSize = pd.PrinterSettings.DefaultPageSettings.PaperSize;
+            pd.PrintPage += (s, e) => pd_PrintPage(s, e, receiptNo);
             pagesCount = 1;
-
-
-
-            PrintDialog PrintDialog1 = new PrintDialog();
-
-
-            PrintDialog1.Document = pd;
-
-            // DialogResult result = PrintDialog1.ShowDialog();
             pd.Print();
         }
 
-        void pd_PrintPage(object sender, PrintPageEventArgs e)
+        void pd_PrintPage(object sender, PrintPageEventArgs e, string receiptNo)
         {
             Font font = new System.Drawing.Font("Times New Roman", 7f);
             Font font2 = new System.Drawing.Font("Times New Roman", 8.75f, FontStyle.Bold);
@@ -4088,12 +4040,20 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
             int m = 0;
             int n = 20;
 
-            SqlConnection connection = new SqlConnection(Properties.Settings.Default.SqlCon);
             SqlConnection conn2 = new SqlConnection();
             SqlCommand cmd2 = new SqlCommand();
-            conn2.ConnectionString = Properties.Settings.Default.SqlCon;
+            conn2.ConnectionString = DbHelpers.CurrentConnectionString;
             conn2.Open();
-            string query2 = "select round(cashPayment,2) as cashPayment ,round(cardPayment,2) as cardPayment,paidPayment,bonusPayment ,clientName ,header_id,cashPayment +cardPayment as tot,(SELECT TOP 1 [COMPANY_NAME] FROM [COMPANY].[COMPANY]) AS sirket,(SELECT TOP 1   [SIRKET_VOEN]    FROM [COMPANY].[COMPANY]) as voen from  dbo.header;";
+            string query2 = @"select round(cashPayment,2) as cashPayment, 
+round(cardPayment,2) as cardPayment,
+paidPayment,
+bonusPayment ,
+clientName ,
+header_id,
+cashPayment +cardPayment as tot,
+(SELECT TOP 1 [COMPANY_NAME] FROM [COMPANY].[COMPANY]) AS sirket,
+(SELECT TOP 1   [SIRKET_VOEN]    FROM [COMPANY].[COMPANY]) as voen
+from  dbo.header;";
 
             cmd2.Connection = conn2;
             cmd2.CommandText = query2;
@@ -4102,8 +4062,6 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
 
             while (dr2.Read())
             {
-
-
                 string cash = dr2["cashPayment"].ToString();
                 string card = dr2["cardPayment"].ToString();
                 string bonus = dr2["bonusPayment"].ToString();
@@ -4115,14 +4073,14 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
 
 
 
-                e.Graphics.DrawString("  " + sirket, company, Brushes.Black, new Point(90, offset2));
+                e.Graphics.DrawString(" " + sirket, company, Brushes.Black, new Point(90, offset2));
                 e.Graphics.DrawString("VÖEN :" + voen, font3, Brushes.Black, new Point(85, offset2 + 15));
 
                 e.Graphics.DrawString("Satış Çeki", font4, Brushes.Black, new Point(95, offset2 + 40));
-                e.Graphics.DrawString("Çek nömrəsi No:" + textEdit1.Text, font2, Brushes.Black, new Point(70, offset2 + 55));
-                e.Graphics.DrawString("Kassir: " + tUsername.Text, font, Brushes.Black, new Point(5, offset2 + 80));
-                e.Graphics.DrawString("Tarix: " + DateTime.Now.ToString("dd.MM.yyyy"), font, Brushes.Black, new Point(190, offset2 + 80));
-                e.Graphics.DrawString("Saat: " + DateTime.Now.ToString("HH:mm"), font, Brushes.Black, new Point(190, offset2 + 95));
+                e.Graphics.DrawString("Çek nömrəsi No: " + receiptNo, font2, Brushes.Black, new Point(70, offset2 + 55));
+                e.Graphics.DrawString("Kassir: " + UserCacheService.User.NameSurname, font, Brushes.Black, new Point(5, offset2 + 80));
+                e.Graphics.DrawString("Tarix: " + DatetimeService.CurrentDateString, font, Brushes.Black, new Point(190, offset2 + 80));
+                e.Graphics.DrawString("Saat: " + DatetimeService.CurrentDateTime.ToString("HH:mm"), font, Brushes.Black, new Point(190, offset2 + 95));
 
                 e.Graphics.DrawString("**********************************************", font2, Brushes.Black, new Point(5, offset2 + 110));
                 e.Graphics.DrawString("Malın adı", f8, Brushes.Black, 5, offset2 + 120);
@@ -4139,9 +4097,9 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
 
             SqlConnection conn = new SqlConnection();
             SqlCommand cmd = new SqlCommand();
-            conn.ConnectionString = Properties.Settings.Default.SqlCon;
+            conn.ConnectionString = DbHelpers.CurrentConnectionString;
             conn.Open();
-            string query = $"select name,code,ROUND(salePrice,2) as salePrice,ROUND(quantity,2) AS quantity,case  vatType when 1 then '18' when 3 then '0' when 4 then '2' when 5 then '8' else 0 end as vatType,round(quantityType,2) as quantityType,ROUND(salePrice*quantity,2) as ssum from  dbo.item WHERE user_id = {Properties.Settings.Default.UserID};";
+            string query = $"select name,code,ROUND(salePrice,2) as salePrice,ROUND(quantity,2) AS quantity,case  vatType when 1 then '18' when 3 then '0' when 6 then '2' when 5 then '8' else 0 end as vatType,round(quantityType,2) as quantityType,ROUND(salePrice*quantity,2) as ssum from  dbo.item WHERE user_id = {UserCacheService.User.Id};";
 
             cmd.Connection = conn;
             cmd.CommandText = query;
@@ -4229,8 +4187,8 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
 
             e.Graphics.DrawString("Z-hesabat (Növbənin bağlanması)", font40, Brushes.Black, new Point(60, offset2 + 105));
             e.Graphics.DrawString("Çek nömrəsi No: 1", font2, Brushes.Black, new Point(90, offset2 + 120));
-            e.Graphics.DrawString("Tarix: " + DateTime.Now.ToString("dd.MM.yyyy"), font, Brushes.Black, new Point(190, offset2 + 135));
-            e.Graphics.DrawString("Saat: " + DateTime.Now.ToString("HH:mm"), font, Brushes.Black, new Point(190, offset2 + 150));
+            e.Graphics.DrawString("Tarix: " + DatetimeService.CurrentDateString, font, Brushes.Black, new Point(190, offset2 + 135));
+            e.Graphics.DrawString("Saat: " + DatetimeService.CurrentDateTime.ToString("HH:mm"), font, Brushes.Black, new Point(190, offset2 + 150));
 
             e.Graphics.DrawString("**********************************************", font2, Brushes.Black, new Point(5, offset2 + 160));
             e.Graphics.DrawString("Növbənin açılma vaxtı:", f8, Brushes.Black, 5, offset2 + 175);
@@ -4536,7 +4494,7 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
 
             e.Graphics.DrawString("X-hesabat", font40, Brushes.Black, new Point(110, offset2 + 105));
             e.Graphics.DrawString("Çek nömrəsi No:" + rno, font2, Brushes.Black, new Point(90, offset2 + 120));
-            e.Graphics.DrawString("Tarix: " + DateTime.Now.ToString("dd.MM.yyyy"), font, Brushes.Black, new Point(190, offset2 + 135));
+            e.Graphics.DrawString("Tarix: " + DatetimeService.CurrentDateString, font, Brushes.Black, new Point(190, offset2 + 135));
             e.Graphics.DrawString("Saat: " + DateTime.Now.ToString("HH:mm"), font, Brushes.Black, new Point(190, offset2 + 150));
 
             e.Graphics.DrawString("**********************************************", font2, Brushes.Black, new Point(5, offset2 + 160));
@@ -4584,7 +4542,7 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
 
             e.Graphics.DrawString("Nağdsız:", f8, Brushes.Black, 15, offset2 + 310);
 
-            e.Graphics.DrawString(saleCashlessSum.ToString(), f8, Brushes.Black, 240, offset2 + 310);
+            e.Graphics.DrawString(saleCashlessSum, f8, Brushes.Black, 240, offset2 + 310);
 
 
             e.Graphics.DrawString("Bonus:", f8, Brushes.Black, 15, offset2 + 320);
@@ -4836,7 +4794,7 @@ from  dbo.item where user_id = {Properties.Settings.Default.UserID}";
 
             e.Graphics.DrawString("Z-hesabat dövürlü", font40, Brushes.Black, new Point(75, offset2 + 105));
             e.Graphics.DrawString("Çek nömrəsi No:" + rno, font2, Brushes.Black, new Point(90, offset2 + 120));
-            e.Graphics.DrawString("Tarix: " + DateTime.Now.ToString("dd MM yyyy"), font, Brushes.Black, new Point(190, offset2 + 132));
+            e.Graphics.DrawString("Tarix: " + DatetimeService.CurrentDateString, font, Brushes.Black, new Point(190, offset2 + 132));
             e.Graphics.DrawString("Saat: " + DateTime.Now.ToString("HH:mm"), font, Brushes.Black, new Point(190, offset2 + 142));
 
             e.Graphics.DrawString("**********************************************", font2, Brushes.Black, new Point(5, offset2 + 150));
@@ -6252,7 +6210,7 @@ FROM[terazimalzeme]";
 
         private void checkButton3_Click(object sender, EventArgs e)
         {
-           if (chCustomer.Checked is false)
+            if (chCustomer.Checked is false)
             {
                 fSelectedData<POS_LAYOUT_NEW> customers = new fSelectedData<POS_LAYOUT_NEW>(this, SelectedDataType.Customer);
                 customers.ShowDialog();
@@ -6269,5 +6227,56 @@ FROM[terazimalzeme]";
                 chCustomer.Text = "MÜŞTƏRİ SEÇ";
             }
         }
+
+        private void ChangeUser(object sender, EventArgs e)
+        {
+            //if (_restoringSelection)
+            //    return;
+            //var obj = (CheckButton)sender;
+
+
+            //string username;
+            //string password;
+            //string message;
+
+            //if (obj.Tag.ToString() == "Nervin")
+            //{
+            //    username = "admin";
+            //    password = "12345";
+            //    message = "Nərvin Kələntərli kassasına keçid etmək istədiyinizə əminsiniz?";
+            //}
+            //else
+            //{
+            //    username = "lamiye";
+            //    password = "123";
+            //    message = "Lamiyə Cəlilova kassasına keçid etmək istədiyinizə əminsiniz?";
+            //}
+
+            //var result = XtraMessageBox.Show(ReadyMessages.DialogResultYesNo(message, "Xəbərdarlıq"));
+
+            //if (result is DialogResult.Yes)
+            //{
+            //    var user = UserValidation.ValidateUser(username, password);
+            //    UserCacheService.User = user;
+            //    UserCacheService.RefreshTerminal();
+            //    get_ip_model();
+            //    _lastSelectedButton = obj;
+            //}
+            //else
+            //{
+            //    BeginInvoke(new Action(() =>
+            //    {
+            //        _restoringSelection = true;
+
+            //        _lastSelectedButton.Checked = true;
+            //        obj.Checked = false;
+
+            //        _restoringSelection = false;
+            //    }));
+            //}
+            return;
+        }
+
+
     }
 }

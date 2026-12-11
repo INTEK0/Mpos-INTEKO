@@ -33,11 +33,11 @@ namespace WindowsFormsApp2
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(POS_LAYOUT_NEW));
-            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions2 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject5 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject6 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject7 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject8 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraEditors.Controls.EditorButtonImageOptions editorButtonImageOptions1 = new DevExpress.XtraEditors.Controls.EditorButtonImageOptions();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject2 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject3 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject4 = new DevExpress.Utils.SerializableAppearanceObject();
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
             this.chCustomer = new DevExpress.XtraEditors.CheckButton();
             this.chDoctor = new DevExpress.XtraEditors.CheckButton();
@@ -684,6 +684,9 @@ namespace WindowsFormsApp2
             // chSendToKassa
             // 
             this.chSendToKassa.AllowFocus = false;
+            this.chSendToKassa.Appearance.Options.UseTextOptions = true;
+            this.chSendToKassa.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.chSendToKassa.Checked = true;
             this.chSendToKassa.GroupIndex = 1;
             this.chSendToKassa.Location = new System.Drawing.Point(513, 153);
             this.chSendToKassa.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -692,8 +695,9 @@ namespace WindowsFormsApp2
             this.chSendToKassa.Size = new System.Drawing.Size(171, 38);
             this.chSendToKassa.StyleController = this.layoutControl1;
             this.chSendToKassa.TabIndex = 69;
-            this.chSendToKassa.TabStop = false;
-            this.chSendToKassa.Text = "KASSADAN ÇAP ET";
+            this.chSendToKassa.Tag = "Nervin";
+            this.chSendToKassa.Text = "KASSA İLƏ ÇAP ET";
+            this.chSendToKassa.Click += new System.EventHandler(this.ChangeUser);
             // 
             // chSendToPrinter
             // 
@@ -701,6 +705,8 @@ namespace WindowsFormsApp2
             this.chSendToPrinter.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.chSendToPrinter.Appearance.Options.UseTextOptions = true;
+            this.chSendToPrinter.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.chSendToPrinter.GroupIndex = 1;
             this.chSendToPrinter.Location = new System.Drawing.Point(513, 197);
             this.chSendToPrinter.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -710,7 +716,9 @@ namespace WindowsFormsApp2
             this.chSendToPrinter.StyleController = this.layoutControl1;
             this.chSendToPrinter.TabIndex = 69;
             this.chSendToPrinter.TabStop = false;
-            this.chSendToPrinter.Text = "X-PRİNTERDƏN ÇAP ET";
+            this.chSendToPrinter.Tag = "lamiye";
+            this.chSendToPrinter.Text = "XPRİNTER İLƏ ÇAP ET";
+            this.chSendToPrinter.Click += new System.EventHandler(this.ChangeUser);
             // 
             // tileControl1
             // 
@@ -1147,10 +1155,10 @@ namespace WindowsFormsApp2
             // bRowDelete
             // 
             this.bRowDelete.AutoHeight = false;
-            editorButtonImageOptions2.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("editorButtonImageOptions2.SvgImage")));
-            editorButtonImageOptions2.SvgImageSize = new System.Drawing.Size(24, 24);
+            editorButtonImageOptions1.SvgImage = ((DevExpress.Utils.Svg.SvgImage)(resources.GetObject("editorButtonImageOptions1.SvgImage")));
+            editorButtonImageOptions1.SvgImageSize = new System.Drawing.Size(24, 24);
             this.bRowDelete.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, editorButtonImageOptions2, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject5, serializableAppearanceObject6, serializableAppearanceObject7, serializableAppearanceObject8, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", -1, true, true, false, editorButtonImageOptions1, new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, serializableAppearanceObject2, serializableAppearanceObject3, serializableAppearanceObject4, "", null, null, DevExpress.Utils.ToolTipAnchor.Default)});
             this.bRowDelete.Name = "bRowDelete";
             this.bRowDelete.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             this.bRowDelete.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.bRowDelete_ButtonClick);
@@ -1249,7 +1257,7 @@ namespace WindowsFormsApp2
             this.bSendMail.Size = new System.Drawing.Size(165, 38);
             this.bSendMail.StyleController = this.layoutControl1;
             this.bSendMail.TabIndex = 7;
-            this.bSendMail.Text = "E-POÇTA GÖNDƏR";
+            this.bSendMail.Text = "E-POÇT GÖNDƏR";
             // 
             // simpleButton1
             // 
@@ -1270,7 +1278,7 @@ namespace WindowsFormsApp2
             this.simpleButton1.StyleController = this.layoutControl1;
             this.simpleButton1.TabIndex = 7;
             this.simpleButton1.Text = "QİYMƏTƏ BAX";
-            this.simpleButton1.Click += new System.EventHandler(this.simpleButton1_Click);
+            this.simpleButton1.Click += new System.EventHandler(this.simpleButton1_Click_1);
             // 
             // textEdit6
             // 

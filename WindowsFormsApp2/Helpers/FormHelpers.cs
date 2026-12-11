@@ -16,6 +16,7 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Localization;
 using DevExpress.XtraGrid.Views.Grid;
 using Microsoft.Win32;
+using WindowsFormsApp2.Helpers.CacheData;
 using WindowsFormsApp2.Helpers.DB;
 using WindowsFormsApp2.Helpers.Messages;
 using WindowsFormsApp2.NKA;
@@ -261,7 +262,7 @@ rtrim(ltrim(isnull(ki.merchant_id,'yox'))) merchant_id,
 rtrim(ltrim(isnull(ki.Bank, ''))) bank
 FROM KASSA_IP ki 
 inner join KASSA_FIRMALAR kf on ki.KASSA_FIRMA_IP = kf.KASSA_FIRMALAR_ID
-inner join userParol u on u.id = ki.KASSIR_ID where u.id = {Properties.Settings.Default.UserID}";
+inner join userParol u on u.id = ki.KASSIR_ID where u.id = {UserCacheService.User.Id}";
                     using (SqlCommand cmd = new SqlCommand(query, connection))
                     {
                         using (SqlDataReader dr = cmd.ExecuteReader())

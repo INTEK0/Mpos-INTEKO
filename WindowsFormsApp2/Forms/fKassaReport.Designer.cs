@@ -60,6 +60,7 @@
             this.dateEdit2.Location = new System.Drawing.Point(193, 44);
             this.dateEdit2.Margin = new System.Windows.Forms.Padding(4);
             this.dateEdit2.Name = "dateEdit2";
+            this.dateEdit2.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.False;
             this.dateEdit2.Properties.Appearance.Font = new System.Drawing.Font("Verdana", 12F);
             this.dateEdit2.Properties.Appearance.Options.UseFont = true;
             this.dateEdit2.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -76,6 +77,7 @@
             this.dateEdit1.Location = new System.Drawing.Point(13, 44);
             this.dateEdit1.Margin = new System.Windows.Forms.Padding(4);
             this.dateEdit1.Name = "dateEdit1";
+            this.dateEdit1.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.False;
             this.dateEdit1.Properties.Appearance.Font = new System.Drawing.Font("Verdana", 12F);
             this.dateEdit1.Properties.Appearance.Options.UseFont = true;
             this.dateEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
@@ -85,9 +87,11 @@
             this.dateEdit1.Properties.NullValuePrompt = "Başlanğıc tarixi";
             this.dateEdit1.Size = new System.Drawing.Size(172, 32);
             this.dateEdit1.TabIndex = 12;
+            this.dateEdit1.EditValueChanged += new System.EventHandler(this.dateEdit1_EditValueChanged);
             // 
             // bReport
             // 
+            this.bReport.AllowFocus = false;
             this.bReport.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Success;
             this.bReport.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold);
             this.bReport.Appearance.Options.UseBackColor = true;
@@ -95,6 +99,7 @@
             this.bReport.ImageOptions.SvgImageSize = new System.Drawing.Size(24, 24);
             this.bReport.Location = new System.Drawing.Point(372, 44);
             this.bReport.Name = "bReport";
+            this.bReport.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
             this.bReport.Size = new System.Drawing.Size(116, 32);
             this.bReport.TabIndex = 10;
             this.bReport.Text = "Çap et";

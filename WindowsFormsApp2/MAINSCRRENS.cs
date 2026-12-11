@@ -719,16 +719,16 @@ FROM (
             using (SqlConnection con = new SqlConnection(DbHelpers.CurrentConnectionString))
             {
                 await con.OpenAsync();
-                string query = $@"SELECT 
+                string query = @"SELECT 
                 ISNULL(SUM(t.TotalRefundPrice),0) AS TotalRefundPrice,
                 ISNULL(SUM(t.RefundCount),0) AS TotalRefundCount
                 FROM (
                 -- pos_gaytarma_manual cədvəlindəki datalar
                 SELECT 
-                ISNULL(SUM(CAST(pm.UMUMI_MEBLEG AS DECIMAL(18, 5))), 0) AS TotalRefundPrice,
-                ISNULL(COUNT(DISTINCT pg.pos_gaytarma_manual_id), 0) AS RefundCount
+                ISNULL(SUM(CAST(pg.say *  pd.satis_giymet AS DECIMAL(18, 5))), 0) AS TotalRefundPrice,
+                ISNULL(SUM(pg.say), 0) AS RefundCount
                 FROM [dbo].pos_gaytarma_manual pg
-                INNER JOIN pos_satis_check_main pm ON pm.pos_satis_check_main_id = pg.pos_satis_check_main_id
+                 INNER JOIN pos_satis_check_details pd ON pd.pos_satis_check_details_id = pg.pos_satis_check_details
                 WHERE CAST(pg.date_ AS DATE) = CAST(GETDATE() AS DATE)
 
                 UNION ALL
@@ -742,16 +742,12 @@ FROM (
                 WHERE CAST(g.tarix_ AS DATE) = CAST(GETDATE() AS DATE)) t;";
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
-                {
-                    using (SqlDataReader dr = await cmd.ExecuteReaderAsync())
+                using (SqlDataReader dr = await cmd.ExecuteReaderAsync())
+                    if (await dr.ReadAsync())
                     {
-                        if (await dr.ReadAsync())
-                        {
-                            lRefuntPrice.Text = Convert.ToDecimal(dr["TotalRefundPrice"]).ToString("C2");
-                            lRefundCount.Text = dr["TotalRefundCount"].ToString();
-                        }
+                        lRefuntPrice.Text = Convert.ToDecimal(dr["TotalRefundPrice"]).ToString("C2");
+                        lRefundCount.Text = Convert.ToDecimal(dr["TotalRefundCount"]).ToString("N0");
                     }
-                }
             }
         }
 

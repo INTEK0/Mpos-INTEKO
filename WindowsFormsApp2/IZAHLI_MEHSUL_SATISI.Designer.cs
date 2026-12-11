@@ -350,6 +350,7 @@ namespace WindowsFormsApp2
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.dateEdit3.Size = new System.Drawing.Size(172, 32);
             this.dateEdit3.TabIndex = 9;
+            this.dateEdit3.EditValueChanged += new System.EventHandler(this.dateEdit3_EditValueChanged);
             // 
             // simpleButton3
             // 

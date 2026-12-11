@@ -6,6 +6,7 @@ using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.CacheData;
 using WindowsFormsApp2.Helpers.Messages;
 using WindowsFormsApp2.NKA;
+using WindowsFormsApp2.Services;
 using static WindowsFormsApp2.NKA.NBA;
 
 namespace WindowsFormsApp2.Forms
@@ -17,7 +18,11 @@ namespace WindowsFormsApp2.Forms
         public fKassaReport()
         {
             InitializeComponent();
-            dateEdit2.Properties.MaxDate = DateTime.Today;
+            dateEdit1.DateTime = DatetimeService.FirstDayOfCurrentMonth;
+            dateEdit2.DateTime = DatetimeService.CurrentDateTime;
+            dateEdit1.Properties.MaxDate = DatetimeService.CurrentDateTime;
+
+            dateEdit2.Properties.MaxDate = DatetimeService.CurrentDateTime;
         }
 
         private void bReport_Click(object sender, EventArgs e)
@@ -263,6 +268,11 @@ namespace WindowsFormsApp2.Forms
 
             //e.Graphics.DrawImage(qrcodeimg, 120, offset2 + 740, width: 50, height: 50);
             #endregion [..Footer..]
+        }
+
+        private void dateEdit1_EditValueChanged(object sender, EventArgs e)
+        {
+            dateEdit2.Properties.MinDate = dateEdit1.DateTime;
         }
     }
 }
