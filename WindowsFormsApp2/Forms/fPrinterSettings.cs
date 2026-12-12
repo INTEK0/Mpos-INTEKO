@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Management;
+using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.DB;
@@ -145,6 +146,31 @@ INNER JOIN userParol u ON u.id = p.UserId";
                 }
                 GetallData();
             }
+        }
+
+        private void simpleButton1_Click(object sender, EventArgs e)
+        {
+            foreach (int i in gridView1.GetSelectedRows())
+            {
+                DataRow row = gridView1.GetDataRow(i);
+
+                int B = Convert.ToInt32(row["Id"].ToString());
+                string printerName = row["PrinterName"].ToString();
+                if (B > 0)
+                {
+                    string stopAutoFeed = @"
+SET HEAD OFF
+SET KEY1 OFF
+SET PEEL OFF
+SET TEAR OFF
+SET CUTTER OFF
+";
+                    RawPrinterHelper.SendStringToPrinter(printerName, stopAutoFeed);
+                    MessageBox.Show("Uğurlu əməliyyat");
+                }
+            }
+
+       
         }
     }
 }

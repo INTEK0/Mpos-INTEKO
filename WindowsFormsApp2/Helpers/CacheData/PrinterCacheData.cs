@@ -916,269 +916,143 @@ PRINT 1,1
         }
         */
 
-        public static void PrintLabel80x40(
-            string _company,
-            string _product,
-            string _price,
-            string _barcode,
-            string printerName,
-            string discountPrice = "")
+        public static void PrintLabel38x80(string _company, string _product, string _price, string _barcode, string printerName, string discountPrice = "")
         {
-            string companyName = ReplaceChars(_company ?? "")
-                .Replace("\"", "'").Trim();
-
-            string productName = ReplaceChars(_product ?? "")
-                .Replace("\"", "'").Trim();
-
-            string barcode = (_barcode ?? "").Trim();
-
-            // 203 DPI
-            // 80 x 40 mm = 640 x 320 dot
-
-            const int labelWidth = 640;
-            const int labelHeight = 320;
-
-            if (string.IsNullOrWhiteSpace(companyName))
-                throw new ArgumentException("Obyekt adi bos ola bilmez.");
-
-            if (string.IsNullOrWhiteSpace(productName))
-                throw new ArgumentException("Mehsul adi bos ola bilmez.");
-
-            if (string.IsNullOrWhiteSpace(barcode) ||
-                barcode.Any(c => c < 32 || c > 126 || c == '"'))
-                throw new ArgumentException("Barkod duzgun deyil.");
-
-            // =========================================
-            // QIYMET
-            // =========================================
+            string companyName = ReplaceChars(_company);
+            string productName = ReplaceChars(_product);
 
             decimal normalPrice = ParseLabelPrice60x40(_price);
-
-            decimal newPrice = string.IsNullOrWhiteSpace(discountPrice)
-                ? 0
-                : ParseLabelPrice60x40(discountPrice);
-
+            decimal newPrice = string.IsNullOrWhiteSpace(discountPrice) ? 0 : ParseLabelPrice60x40(discountPrice);
             bool hasDiscount = newPrice > 0 && newPrice < normalPrice;
 
-            decimal finalPrice = hasDiscount ? newPrice : normalPrice;
+            // 1. DİNAMİK MƏHSUL ADI
+            string productFont = "3";
+            int maxCharsPerLine = 28;
+            int productStartX = 230;
+            int lineSpacingX = 30;
 
-            string priceText = FormatLabelPrice60x40(finalPrice);
-
-            // =========================================
-            // SIRKET ADI
-            // =========================================
-
-            int companyFont = 3;
-            int companyCharWidth = 16;
-
-            // NEROLI MARKET yuxarida merkezde
-            int companyWidth = companyName.Length * companyCharWidth;
-
-            if (companyWidth > 570)
-                throw new ArgumentException("Obyekt adi etikete sigmir.");
-
-            int companyX = (labelWidth - companyWidth) / 2;
-
-            // =========================================
-            // MEHSUL ADI
-            // Maksimum 3 setir
-            // Uzun olduqda font avtomatik kicilir
-            // =========================================
-
-            int productFont = 3;
-            int productCharWidth = 16;
-            int lineSpacing = 30;
-
-            List<string> productLines = SplitProductName(productName, 35);
-
-            if (productLines.Count > 3)
+            if (productName.Length <= 18)
             {
-                productFont = 2;
-                productCharWidth = 12;
-                lineSpacing = 25;
-
-                productLines = SplitProductName(productName, 46);
+                productFont = "4";
+                maxCharsPerLine = 18;
+                productStartX = 225;
+            }
+            else if (productName.Length <= 52)
+            {
+                productFont = "3";
+                maxCharsPerLine = 28;
+                productStartX = 230;
+                lineSpacingX = 30;
+            }
+            else
+            {
+                productFont = "2";
+                maxCharsPerLine = 38;
+                productStartX = 232;
+                lineSpacingX = 24;
             }
 
-            if (productLines.Count > 3)
-            {
-                productFont = 1;
-                productCharWidth = 8;
-                lineSpacing = 19;
+            List<string> productLines = SplitProductName(productName, maxCharsPerLine);
+            if (productLines.Count > 2)
+                productLines = productLines.Take(2).ToList();
 
-                productLines = SplitProductName(productName, 68);
-            }
+            int companyCenterY = Math.Max(55, 295 - (companyName.Length * 8));
 
-            if (productLines.Count > 3)
-                throw new ArgumentException("Mehsul adi 3 setre sigmir.");
-
-            // Mehsul adinin baslangic koordinati
-            int productStartY = 88;
-
-            // =========================================
-            // QIYMET OLCUSU
-            // =========================================
-
-            int priceFont = 4;
-            int priceCharWidth = 24;
-
-            int priceWidth = priceText.Length * priceCharWidth;
-
-            // Qiymet sol terefde
-            int priceX = 45;
-
-            // AZN
-            int aznFont = 3;
-            int aznX = priceX + priceWidth + 12;
-
-            // =========================================
-            // BARKOD
-            // =========================================
-
-            int barcodeAreaX = 390;
-            int barcodeAreaWidth = 220;
-
-            bool numeric = barcode.All(char.IsDigit);
-
-            int barcodeSymbols = numeric
-                ? (barcode.Length % 2 == 0
-                    ? barcode.Length / 2 + 2
-                    : (barcode.Length - 1) / 2 + 4)
-                : barcode.Length + 2;
-
-            // Barkodun texmini eni
-            int barcodeWidth = (barcodeSymbols * 11 + 13);
-
-            if (barcodeWidth > barcodeAreaWidth)
-                throw new ArgumentException("Barkod etikete sigmir.");
-
-            int barcodeY = 215;
-            int barcodeHeight = 55;
-
-            int barcodeTextFont = 2;
-            int barcodeTextCharWidth = 12;
-
-            int barcodeTextWidth = barcode.Length * barcodeTextCharWidth;
-
-            int barcodeTextX =
-                barcodeAreaX + (barcodeAreaWidth - barcodeTextWidth) / 2;
-
-            if (barcodeTextX < barcodeAreaX)
-                throw new ArgumentException("Barkod nomresi etikete sigmir.");
-
-            // =========================================
-            // TSPL
-            // =========================================
-
+            // SÜRÜŞMƏNİN TAM HƏLLİ: 76.5 mm -> 78 mm (Hər etiketdə itən 1.5 mm bərpa olundu)
             string tsplCommand = $@"
-SIZE 80 mm,40 mm
-GAP 2 mm,0
+SIZE 38 mm, 78.3 mm
+GAP 0 mm, 0 mm
 DENSITY 10
 SPEED 4
 DIRECTION 1
-REFERENCE 0,0
-CODEPAGE 1254
 CLS
 
-REM === OBYEKT ADI ===
+REM === Company Name: Dynamically Centered ===
+TEXT 280,{companyCenterY},""3"",90,1,1,""{companyName}"" 
 
-TEXT {companyX},15,""{companyFont}"",0,1,1,""{companyName}""
-
-REM === OBYEKT ADININ ALT XETTI ===
-
-BAR 30,65,580,3
-
+REM === Draw line under company name ===
+BAR 248,45,2,510
 ";
 
-            // =========================================
-            // MEHSUL ADI
-            // =========================================
-
+            // === MƏHSUL ADI ===
             for (int i = 0; i < productLines.Count; i++)
             {
-                string line = productLines[i];
-
-                int textWidth = line.Length * productCharWidth;
-
-                if (textWidth > 560)
-                    throw new ArgumentException("Mehsul setri etikete sigmir.");
-
-                int textX = 45;
-
-                int textY = productStartY + (i * lineSpacing);
-
                 tsplCommand += $@"
-REM === MEHSUL ADI {i + 1} ===
-
-TEXT {textX},{textY},""{productFont}"",0,1,1,""{line}""
-
+REM === Product name, line {i + 1} ===
+TEXT {productStartX - (i * lineSpacingX)},45,""{productFont}"",90,1,1,""{productLines[i]}""
 ";
             }
 
-            // =========================================
-            // ENDIRIMLI QIYMET
-            // =========================================
-
+            // === 2. QİYMƏT VƏ AZN ===
             if (hasDiscount)
             {
-                string oldPriceText =
-                    FormatLabelPrice60x40(normalPrice);
-
-                int oldPriceWidth = oldPriceText.Length * 12;
-
-                if (oldPriceWidth > 200)
-                    throw new ArgumentException("Kohne qiymet sigmir.");
+                string oldPrice = FormatLabelPrice60x40(normalPrice);
+                string newPriceText = FormatLabelPrice60x40(newPrice);
+                int oldPriceLength = (oldPrice.Length + 4) * 12;
 
                 tsplCommand += $@"
-REM === KOHNE QIYMET ===
+REM === OLD PRICE ===
+TEXT 125,45,""2"",90,1,1,""{oldPrice} AZN""
 
-TEXT {priceX},207,""2"",0,1,1,""{oldPriceText}""
+REM === STRIKE THROUGH ===
+BAR 117,45,2,{oldPriceLength}
 
-REM === KOHNE QIYMETIN USTUNDEN XETT ===
-
-BAR {priceX},220,{oldPriceWidth},2
-
+REM === DISCOUNT PRICE ===
+TEXT 95,45,""4"",90,2,2,""{newPriceText}""
 ";
+                if (newPriceText.Length >= 6)
+                {
+                    // 6+ simvollu qiymətin (məs: 110,00) altında səliqəli AZN
+                    tsplCommand += $@"
+REM === AZN (Below long price) ===
+TEXT 48,65,""3"",90,1,1,""AZN""
+";
+                }
+                else
+                {
+                    int aznOffsetY = 45 + (newPriceText.Length * 56) + 12;
+                    tsplCommand += $@"
+REM === AZN (Next to short price) ===
+TEXT 70,{aznOffsetY},""3"",90,1,1,""AZN""
+";
+                }
+            }
+            else
+            {
+                tsplCommand += $@"
+REM === NORMAL PRICE ===
+TEXT 98,45,""4"",90,2,2,""{_price}""
+";
+                if (_price.Length >= 6)
+                {
+                    // 6+ simvollu qiymətin (məs: 110,00) altında səliqəli AZN
+                    tsplCommand += $@"
+REM === AZN (Below long price) ===
+TEXT 48,65,""3"",90,1,1,""AZN""
+";
+                }
+                else
+                {
+                    int aznOffsetY = 45 + (_price.Length * 56) + 12;
+                    tsplCommand += $@"
+REM === AZN (Next to short price) ===
+TEXT 70,{aznOffsetY},""3"",90,1,1,""AZN""
+";
+                }
             }
 
-            // =========================================
-            // ESAS QIYMET
-            // =========================================
-
-            int finalPriceY = hasDiscount ? 235 : 225;
-
+            // === 3. BARKOD ===
             tsplCommand += $@"
-REM === MEHSUL QIYMETI ===
-
-TEXT {priceX},{finalPriceY},""{priceFont}"",0,1,1,""{priceText}""
-
-REM === AZN ===
-
-TEXT {aznX},{finalPriceY + 10},""{aznFont}"",0,1,1,""AZN""
-
-";
-
-            // =========================================
-            // BARKOD
-            // =========================================
-
-            tsplCommand += $@"
-REM === CODE128 BARKOD ===
-
-BARCODE {barcodeAreaX},{barcodeY},""128"",{barcodeHeight},0,0,1,2,""{barcode}""
-
-REM === BARKOD NOMRESI ===
-
-TEXT {barcodeTextX},278,""{barcodeTextFont}"",0,1,1,""{barcode}""
+REM === BARCODE ===
+BARCODE 102,395,""128"",55,1,90,2,2,""{_barcode}""
 
 PRINT 1,1
 ";
 
-            // =========================================
-            // CAP
-            // =========================================
             RawPrinterHelper.SendStringToPrinter(printerName, tsplCommand);
         }
+
+
         private static void OnlinePrintTspl(string tsplCommand)
         {
           Process.Start(new ProcessStartInfo

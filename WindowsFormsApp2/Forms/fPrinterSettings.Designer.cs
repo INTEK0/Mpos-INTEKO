@@ -31,6 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(fPrinterSettings));
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gridColumn5 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -46,7 +47,7 @@
             this.groupControl2 = new DevExpress.XtraEditors.GroupControl();
             this.bDelete = new DevExpress.XtraEditors.SimpleButton();
             this.bAdd = new DevExpress.XtraEditors.SimpleButton();
-            this.gridColumn5 = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.simpleButton1 = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.groupControl1)).BeginInit();
@@ -96,6 +97,12 @@
             this.gridView1.OptionsView.ShowGroupPanel = false;
             this.gridView1.OptionsView.ShowIndicator = false;
             // 
+            // gridColumn5
+            // 
+            this.gridColumn5.Caption = "Id";
+            this.gridColumn5.FieldName = "Id";
+            this.gridColumn5.Name = "gridColumn5";
+            // 
             // gridColumn1
             // 
             this.gridColumn1.Caption = "PRİNTER ADI";
@@ -136,6 +143,7 @@
             // 
             this.groupControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupControl1.Controls.Add(this.simpleButton1);
             this.groupControl1.Controls.Add(this.chLabel);
             this.groupControl1.Controls.Add(this.chSale);
             this.groupControl1.Controls.Add(this.labelControl1);
@@ -263,11 +271,22 @@
             this.bAdd.Text = "ƏLAVƏ ET";
             this.bAdd.Click += new System.EventHandler(this.bAdd_Click);
             // 
-            // gridColumn5
+            // simpleButton1
             // 
-            this.gridColumn5.Caption = "Id";
-            this.gridColumn5.FieldName = "Id";
-            this.gridColumn5.Name = "gridColumn5";
+            this.simpleButton1.AllowFocus = false;
+            this.simpleButton1.Appearance.BackColor = DevExpress.LookAndFeel.DXSkinColors.FillColors.Success;
+            this.simpleButton1.Appearance.Font = new System.Drawing.Font("Nunito", 12F, System.Drawing.FontStyle.Bold);
+            this.simpleButton1.Appearance.Options.UseBackColor = true;
+            this.simpleButton1.Appearance.Options.UseFont = true;
+            this.simpleButton1.Appearance.Options.UseTextOptions = true;
+            this.simpleButton1.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.simpleButton1.Location = new System.Drawing.Point(788, 34);
+            this.simpleButton1.Name = "simpleButton1";
+            this.simpleButton1.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
+            this.simpleButton1.Size = new System.Drawing.Size(233, 67);
+            this.simpleButton1.TabIndex = 64;
+            this.simpleButton1.Text = "yandıranda və qapağı bağlayanda kağızı tərpətmə";
+            this.simpleButton1.Click += new System.EventHandler(this.simpleButton1_Click);
             // 
             // fPrinterSettings
             // 
@@ -317,5 +336,6 @@
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn3;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn4;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn5;
+        private DevExpress.XtraEditors.SimpleButton simpleButton1;
     }
 }

@@ -279,7 +279,7 @@ namespace WindowsFormsApp2.Forms
                             case PrintType.priceLabel80x40:
                                 for (int i = 0; i < printCount; i++)
                                 {
-                                    PrinterCacheData.PrintLabel80x40(companyName, name, salesPrice, barcode, lookPrinters.Text, discountPrice);
+                                    PrinterCacheData.PrintLabel38x80(companyName, name, salesPrice, barcode, lookPrinters.Text, discountPrice);
                                 }
                                 break;
                             case PrintType.maximumTextile:
