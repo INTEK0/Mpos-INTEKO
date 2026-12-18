@@ -2007,8 +2007,19 @@ GROUP BY date_;";
 
         private void accordionControlElement53_Click(object sender, EventArgs e)
         {
-            fApiIntegration f = new fApiIntegration();
-            f.ShowDialog();
+            bool isSuccess = false;
+
+            if (!chBranch.Checked)
+            {
+                using (var f = new fAdminPassword())
+                    isSuccess = f.ShowDialog() == DialogResult.OK;
+            }
+
+            if (isSuccess)
+            {
+                fApiIntegration f1 = new fApiIntegration();
+                f1.ShowDialog();
+            }
         }
 
         private class DashboardStatisticsDto

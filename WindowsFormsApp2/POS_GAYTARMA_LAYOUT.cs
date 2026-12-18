@@ -1438,31 +1438,45 @@ FROM [pos_gaytarma_manual] where user_id_ = '{Properties.Settings.Default.UserID
             string receipNo = string.Concat(Guid.NewGuid().ToString("N").Where(char.IsDigit).Take(12));
 
             decimal ssuma46 = 0;
-            //string query4 = $"SELECT round(SUM(tutar),2) as tut262  from (SELECT    SUM( (M.say)*[satis_giymet]) as tutar, SUM((M.say)*[satis_giymet])*0.18 as edv FROM  [pos_satis_check_details] AS T,[pos_gaytarma_manual] AS M  WHERE T.[pos_satis_check_details_id]=M.[pos_satis_check_details] and  m.[emeliyyat_nomre] > '{textEdit1.Text}') z";
 
-            //using (SqlCommand cmd = new SqlCommand(query4, con, transaction))
-            //using (SqlDataReader dr = cmd.ExecuteReader())
-            //{
-            //    while (dr.Read())
-            //    {
-            //        string ssuma2 = dr["tut262"].ToString();
-            //        ssuma46 = ssuma2;
-            //    }
-            //}
-
-
-
-
-
-            string query2 = "SELECT  [pos_satis_check_main_id],[pos_nomre],[fiscal_id],[date_] ,[user_id_] ,[emeliyyat_nomre],[NEGD_] as nagd,[KART_] as kart,[UMUMI_MEBLEG] as odeme ,[json_] ,[fiscalNum],[documentID],(SELECT TOP 1   [COMPANY_NAME]    FROM [COMPANY].[COMPANY]) AS sirket,(SELECT TOP 1   [SIRKET_VOEN]    FROM [COMPANY].[COMPANY]) as voen  FROM [pos_satis_check_main] WHERE[pos_satis_check_main_id] IN(SELECT[pos_satis_check_main_id]   FROM [pos_gaytarma_manual] where [pos_gaytarma_manual_id] =(select max([pos_gaytarma_manual_id]) from [pos_gaytarma_manual]))";// position column from position table
+            //string query2 = "SELECT  [pos_satis_check_main_id],[pos_nomre],[fiscal_id],[date_] ,[user_id_] ,[emeliyyat_nomre],[NEGD_] as nagd,[KART_] as kart,[UMUMI_MEBLEG] as odeme ,[json_] ,[fiscalNum],[documentID],(SELECT TOP 1   [COMPANY_NAME]    FROM [COMPANY].[COMPANY]) AS sirket,(SELECT TOP 1   [SIRKET_VOEN]    FROM [COMPANY].[COMPANY]) as voen  FROM [pos_satis_check_main] WHERE[pos_satis_check_main_id] IN(SELECT[pos_satis_check_main_id]   FROM [pos_gaytarma_manual] where [pos_gaytarma_manual_id] =(select max([pos_gaytarma_manual_id]) from [pos_gaytarma_manual]))";// position column from position table
+            string query2 = $@"SELECT 
+  [pos_satis_check_main_id], 
+  [pos_nomre], 
+  [fiscal_id], 
+  [date_], 
+  [user_id_], 
+  [emeliyyat_nomre], 
+  [NEGD_] as nagd, 
+  [KART_] as kart, 
+  [UMUMI_MEBLEG] as odeme, 
+  [json_], 
+  [fiscalNum], 
+  [documentID], 
+  (
+    SELECT TOP 1 [COMPANY_NAME] FROM [COMPANY].[COMPANY]) AS sirket, 
+  (
+    SELECT TOP 1 [SIRKET_VOEN] FROM [COMPANY].[COMPANY]) as voen 
+FROM 
+  [pos_satis_check_main] WHERE[pos_satis_check_main_id] IN (
+    SELECT[pos_satis_check_main_id] 
+    FROM 
+      [pos_gaytarma_manual] 
+    where 
+      [pos_gaytarma_manual_id] =(
+        select 
+          max([pos_gaytarma_manual_id]) 
+        from 
+          [pos_gaytarma_manual] where user_id_ = {UserCacheService.User.Id}
+      )
+  )
+";
 
             using (SqlCommand cmd = new SqlCommand(query2, con, transaction))
             using (SqlDataReader dr = cmd.ExecuteReader())
             {
                 while (dr.Read())
                 {
-
-
                     string cash = dr["nagd"].ToString();
                     string card = dr["kart"].ToString();
 
@@ -1548,9 +1562,9 @@ WHERE pl.emeliyyat_nomre = '{textEdit1.Text}'";
             e.Graphics.DrawString("Nağdsız:", f8, Brushes.Black, 5, offset + m + 80);
             e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(kart)), f8, Brushes.Black, 240, offset + m + 80);
             e.Graphics.DrawString("Nağd:", f8, Brushes.Black, 5, offset + m + 90);
-            e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(ssuma46)), f8, Brushes.Black, 240, offset + m + 90);
+            e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(nagd)), f8, Brushes.Black, 240, offset + m + 90);
             e.Graphics.DrawString("Ödənilib nağd:", f8, Brushes.Black, 5, offset + m + 100);
-            e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(ssuma46)), f8, Brushes.Black, 240, offset + m + 100);
+            e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(nagd)), f8, Brushes.Black, 240, offset + m + 100);
             e.Graphics.DrawString("Qalıq qaytarılıb nağd:", f8, Brushes.Black, 5, offset + m + 110);
             e.Graphics.DrawString(String.Format("{0:0.00}", Convert.ToDouble(0.00)), f8, Brushes.Black, 240, offset + m + 110);
         }

@@ -95,6 +95,7 @@
             this.chStatus.Size = new System.Drawing.Size(72, 22);
             this.chStatus.StyleController = this.layoutControl1;
             this.chStatus.TabIndex = 2;
+            this.chStatus.TabStop = false;
             // 
             // bSave
             // 
@@ -222,6 +223,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(438, 166);
             this.Controls.Add(this.groupControl1);
+            this.IconOptions.Image = global::WindowsFormsApp2.Properties.Resources.Mpos_png1;
             this.MaximizeBox = false;
             this.MaximumSize = new System.Drawing.Size(440, 200);
             this.MinimumSize = new System.Drawing.Size(440, 200);
