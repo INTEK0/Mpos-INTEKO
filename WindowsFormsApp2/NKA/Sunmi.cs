@@ -7,11 +7,13 @@ using System.Security.Policy;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 using DevExpress.CodeParser;
 using DevExpress.DashboardCommon;
 using DevExpress.DashboardWin.Design;
 using DevExpress.Data.Helpers;
 using DevExpress.DataAccess.Native.Web;
+using DevExpress.DocumentServices.ServiceModel.DataContracts;
 using DevExpress.Xpo.DB.Helpers;
 using DevExpress.XtraEditors;
 using DevExpress.XtraMap.Native;
@@ -21,6 +23,8 @@ using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.CacheData;
 using WindowsFormsApp2.Helpers.DB;
 using WindowsFormsApp2.Helpers.Messages;
+using WindowsFormsApp2.Services;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Tab;
 using static DTOs;
 using static WindowsFormsApp2.Helpers.DB.DatabaseClasses;
@@ -265,12 +269,14 @@ namespace WindowsFormsApp2.NKA
 
         public static void CloseShift(string ipAddress, string cashier)
         {
+            UUIDGenerateService.Refreshid();
+
             CloseShiftRequest request = new CloseShiftRequest()
             {
                 data = new CloseShiftRequest.Data()
                 {
                     cashierName = cashier,
-                    documentUUID = Guid.NewGuid().ToString()
+                    documentUUID = UUIDGenerateService.UUID,
                 }
             };
 
@@ -289,6 +295,15 @@ namespace WindowsFormsApp2.NKA
                         ReadyMessages.SUCCESS_CLOSE_SHIFT_MESSAGE();
 
                     FormHelpers.Log(CommonData.SUCCESS_CLOSE_SHIFT);
+
+                    DbProsedures.InsertZReport(new DbAccess.Entities.CloseShiftReport
+                    {
+                        Uuid = UUIDGenerateService.UUID,
+                        OpenShiftDate = response.data.shiftOpenAtUtc,
+                        CloseShiftDate =DatetimeService.CurrentDateTime,
+                        FiscalID = response.data.document_id,
+                        GetBy = UserCacheService.User.Id
+                    });
                 }
                 else
                 {
@@ -885,7 +900,7 @@ WHERE pl.emeliyyat_nomre = '{refundData.ProccessNo}'";
 
             if (card > 0 && UserCacheService.Terminal?.BankName == "PAX A35")
             {
-                data.sum = items.Sum(x=> x.salePrice * x.quantity);
+                data.sum = items.Sum(x => x.salePrice * x.quantity);
                 data.isSendCardPayment = true;
                 data.rrn = string.IsNullOrWhiteSpace(refundData.Rrn) ? null : refundData.Rrn;
                 data.transactionId = string.IsNullOrWhiteSpace(refundData.BankTransactionId) ? null : refundData.BankTransactionId;
@@ -949,7 +964,7 @@ WHERE pl.emeliyyat_nomre = '{refundData.ProccessNo}'";
                         return true;
                     }
                 }
-                    
+
 
                 ReadyMessages.ERROR_RETURN_SALES_MESSAGE(response?.message);
                 FormHelpers.Log($"Pos satış qaytarma xətası. Xəta mesajı: {response?.message}");
@@ -1844,7 +1859,58 @@ WHERE psd.pos_satis_check_main_id = {pos_satis_main_id} AND psm.user_id_ = {Prop
             }
         }
 
+        public static void PrintCheque(string ipAddress, string fiscalID)
+        {
+            var root = new
+            {
+                operation = "printCheque",
+                username = "username",
+                password = "password",
+                data = new
+                {
+                    documentId = fiscalID,
+                    documentType = DocumentTypes.ZReport
+                }
+            };
 
+
+            string json = JsonConvert.SerializeObject(root, new JsonSerializerSettings
+            {
+                NullValueHandling = NullValueHandling.Ignore
+            });
+
+            var response = RequestPOST(ipAddress, json);
+
+            if (response != null)
+            {
+                if ($"{response.message}" == "Success operation" || $"{response.message}" == "Successful operation")
+                {
+                    ReadyMessages.SUCCESS_DEFAULT_MESSAGE("TƏKRAR QƏBZ UĞURLA ÇIXARILDI");
+                    FormHelpers.Log("Z - Hesabatı təkrar uğurla çıxarıldı");
+                }
+                else
+                {
+                    ReadyMessages.ERROR_DEFAULT_MESSAGE(response.message);
+                    FormHelpers.Log($"Z - Hesabatı təkrar çıxarılarkən xəta yarandı. Xəta mesajı: {response.message}");
+                }
+            }
+        }
+
+        private enum DocumentTypes
+        {
+            Sale,
+            MoneyBack,
+            Deposit,
+            WithDraw,
+            XReport,
+            ZReport,
+            Correction,
+            RollBack,
+            Credit,
+            Prepayment,
+            CreditReturn
+        }
+      
         #region [..REQUEST CLASS..]
 
         public class Item
@@ -2260,6 +2326,7 @@ WHERE psd.pos_satis_check_main_id = {pos_satis_main_id} AND psm.user_id_ = {Prop
             public decimal totalSum { get; set; }
             public bool shift_open { get; set; }
             public string shift_open_time { get; set; }
+            public DateTime shiftOpenAtUtc { get; set; } 
             public string rrn { get; set; }
             public string transaction_id { get; set; }
             public string transaction_number { get; set; }

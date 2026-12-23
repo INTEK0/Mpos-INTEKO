@@ -318,7 +318,7 @@
             // gridColumn4
             // 
             this.gridColumn4.Caption = "ƏLAQƏ NÖMRƏSİ";
-            this.gridColumn4.FieldName = "MOBİL TEL";
+            this.gridColumn4.FieldName = "MOBIL";
             this.gridColumn4.Name = "gridColumn4";
             this.gridColumn4.OptionsColumn.AllowEdit = false;
             this.gridColumn4.Visible = true;

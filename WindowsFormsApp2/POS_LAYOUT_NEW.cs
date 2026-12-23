@@ -2290,6 +2290,12 @@ group by
             }
         }
 
+        private void bZReports_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            fZReports f = new fZReports();
+            f.ShowDialog();
+        }
+
         /// <summary>
         /// NBA AYLIQ HESABAT
         /// </summary>
@@ -2946,7 +2952,7 @@ group by
                     AzSmart.LastReceiptCopy(lIpAdress.Text, lMerchantId.Text, tUsername.Text);
                     break; /*AZSMART*/
                 case "3":
-                    Omnitech.LastReceiptCopy(lIpAdress.Text, textBox1.Text);
+                    Omnitech.ReceiptCopy(lIpAdress.Text, textBox1.Text);
                     break; /*OMNITECH*/
                 case "4":
                     XprinterTekrar();

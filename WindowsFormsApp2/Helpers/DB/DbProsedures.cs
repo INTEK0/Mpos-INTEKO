@@ -3152,7 +3152,7 @@ VALUES (@CreditPayId, @RefundDate, @FiscalId, @ReceiptNo, @UserId);
 
         public static decimal InsertSalePersonnelReturnBonus(int saleId, int refundId, decimal refundAmount, SqlConnection con, SqlTransaction transaction)
         {
-            using (SqlCommand cmd = new SqlCommand("INSERT_SalePersonnelReturnBonus", con,transaction))
+            using (SqlCommand cmd = new SqlCommand("INSERT_SalePersonnelReturnBonus", con, transaction))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@SaleId", SqlDbType.Int).Value = saleId;
@@ -3166,6 +3166,37 @@ VALUES (@CreditPayId, @RefundDate, @FiscalId, @ReceiptNo, @UserId);
         }
 
         #endregion [.. SALE PERSONNEL ..]
+
+
+        #region [.. CLOSE SHIFT REPORT ..]
+
+        public static void InsertZReport(DbAccess.Entities.CloseShiftReport data)
+        {
+            string query = "INSERT_CloseShiftReport";
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(DbHelpers.CurrentConnectionString))
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.CommandType = System.Data.CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@uuid", SqlDbType.NVarChar, int.MaxValue).Value = (object)data.Uuid ?? DBNull.Value;
+                    cmd.Parameters.Add("@openShiftDate", SqlDbType.DateTime).Value = (object)data.OpenShiftDate ?? DBNull.Value;
+                    cmd.Parameters.Add("@closeShiftDate", SqlDbType.DateTime).Value = (object)data.CloseShiftDate ?? DBNull.Value;
+                    cmd.Parameters.Add("@fiscalID", SqlDbType.NVarChar, int.MaxValue).Value = (object)data.FiscalID ?? DBNull.Value;
+                    cmd.Parameters.Add("@createdBy", SqlDbType.Int).Value = data.GetBy;
+
+                    connection.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception e)
+            {
+                ReadyMessages.ERROR_DEFAULT_MESSAGE($"Z hesabatı əlavə edilərkən xəta yarandı. - {e.Message}");
+            }
+        }
+
+        #endregion [.. CLOSE SHIFT REPORT ..]
+
 
         #endregion [...PROCEDURES METHODS...]
     }

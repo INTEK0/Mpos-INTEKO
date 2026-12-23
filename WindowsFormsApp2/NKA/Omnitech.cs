@@ -12,6 +12,7 @@ using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.CacheData;
 using WindowsFormsApp2.Helpers.DB;
 using WindowsFormsApp2.Helpers.Messages;
+using WindowsFormsApp2.Services;
 using static DTOs;
 using static WindowsFormsApp2.Helpers.DB.DatabaseClasses;
 using static WindowsFormsApp2.Helpers.Enums;
@@ -295,6 +296,15 @@ namespace WindowsFormsApp2.NKA
                     FormHelpers.Log($"{CommonData.SUCCESS_CLOSE_SHIFT}\n" +
                                     $"Növbənin açılma vaxtı: {response.data.shiftOpenAtUtc}\n" +
                                     $"Növbənin bağlanma vaxtı: {response.data.createdAtUtc}");
+
+                    DbProsedures.InsertZReport(new DbAccess.Entities.CloseShiftReport
+                    {
+                        Uuid = UUIDGenerateService.UUID,
+                        OpenShiftDate = DateTime.Parse(response.data.shiftOpenAtUtc),
+                        CloseShiftDate = DateTime.Parse(response.data.createdAtUtc),
+                        FiscalID = response.data.document_id,
+                        GetBy = UserCacheService.User.Id
+                    });
                 }
             }
             else
@@ -1476,7 +1486,7 @@ FROM
             }
         }
 
-        public static void LastReceiptCopy(string ipAdress, string accessToken)
+        public static void ReceiptCopy(string ipAdress, string accessToken, string fiskalID = null)
         {
             if (string.IsNullOrWhiteSpace(accessToken))
             {
@@ -1485,21 +1495,18 @@ FROM
                     return;
             }
 
-            string fiskalID = string.Empty;
-            using (SqlConnection con = new SqlConnection(DbHelpers.CurrentConnectionString))
+            if (string.IsNullOrEmpty(fiskalID))
             {
-                con.Open();
-                using (SqlCommand cmd = new SqlCommand(DbHelpers.LastDocumentFiskalId, con))
+                using (SqlConnection con = new SqlConnection(DbHelpers.CurrentConnectionString))
                 {
+                    con.Open();
+                    using (SqlCommand cmd = new SqlCommand(DbHelpers.LastDocumentFiskalId, con))
                     using (SqlDataReader dr = cmd.ExecuteReader())
-                    {
                         if (dr.Read())
-                        {
                             fiskalID = dr[0].ToString();
-                        }
-                    }
                 }
             }
+          
 
             RequestData requestData = new RequestData
             {

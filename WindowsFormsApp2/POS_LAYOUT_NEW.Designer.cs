@@ -189,6 +189,7 @@ namespace WindowsFormsApp2
             this.anbardeyismeBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.anbar_deyismeTableAdapter = new WindowsFormsApp2.NewIntekobirDataSetTableAdapters.anbar_deyismeTableAdapter();
             this.lBankName = new System.Windows.Forms.Label();
+            this.bZReports = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).BeginInit();
             this.layoutControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.searchLookUpEdit1.Properties)).BeginInit();
@@ -445,9 +446,10 @@ namespace WindowsFormsApp2
             this.bPeriodicReport,
             this.bCreditSale,
             this.bCreditPay,
-            this.bScaleSync});
+            this.bScaleSync,
+            this.bZReports});
             this.barManager1.MainMenu = this.bar2;
-            this.barManager1.MaxItemId = 11;
+            this.barManager1.MaxItemId = 12;
             // 
             // bar2
             // 
@@ -481,7 +483,8 @@ namespace WindowsFormsApp2
             new DevExpress.XtraBars.LinkPersistInfo(this.bControlTape),
             new DevExpress.XtraBars.LinkPersistInfo(this.bPeriodicReport),
             new DevExpress.XtraBars.LinkPersistInfo(this.bCreditSale),
-            new DevExpress.XtraBars.LinkPersistInfo(this.bCreditPay)});
+            new DevExpress.XtraBars.LinkPersistInfo(this.bCreditPay),
+            new DevExpress.XtraBars.LinkPersistInfo(this.bZReports)});
             this.barSubItem1.Name = "barSubItem1";
             // 
             // bDeposit
@@ -2258,6 +2261,13 @@ namespace WindowsFormsApp2
             this.lBankName.Text = "BankName";
             this.lBankName.Visible = false;
             // 
+            // bZReports
+            // 
+            this.bZReports.Caption = "Z Hesabatları";
+            this.bZReports.Id = 11;
+            this.bZReports.Name = "bZReports";
+            this.bZReports.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.bZReports_ItemClick);
+            // 
             // POS_LAYOUT_NEW
             // 
             this.Appearance.BackColor = System.Drawing.SystemColors.Control;
@@ -2524,5 +2534,6 @@ namespace WindowsFormsApp2
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem25;
         private DevExpress.XtraEditors.CheckButton chCustomer;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem6;
+        private DevExpress.XtraBars.BarButtonItem bZReports;
     }
 }
