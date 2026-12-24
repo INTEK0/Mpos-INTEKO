@@ -296,7 +296,7 @@ namespace WindowsFormsApp2.NKA
 
                     FormHelpers.Log(CommonData.SUCCESS_CLOSE_SHIFT);
 
-                    DbProsedures.InsertZReport(new DbAccess.Entities.CloseShiftReport
+                    DbProsedures.InsertZReport(new Entities.CloseShiftReport
                     {
                         Uuid = UUIDGenerateService.UUID,
                         OpenShiftDate = response.data.shiftOpenAtUtc,

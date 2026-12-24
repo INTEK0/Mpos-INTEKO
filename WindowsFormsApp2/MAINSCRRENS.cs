@@ -45,6 +45,9 @@ namespace WindowsFormsApp2
             if (UserCacheService.User.Id == 0)
                 return;
 
+            if (UserCacheService.User.UserRole is null)
+                return;
+
             accordionControlElement5.Visible = UserCacheService.User.UserRole.Suppliers;
             accordionControlElement22.Visible = UserCacheService.User.UserRole.Customers;
             accordionControlElement6.Visible = UserCacheService.User.UserRole.Customers;

@@ -139,7 +139,6 @@ Bu sətir istisna edilərək yükləmə davam etdirilsin?",
 
         private void kontrolsuz()
         {
-        Excelimport:
             string tezhicatci = null, kategori = null, malzeme = null, countstring = null, barkod = null, mkod = null, id = null, fatno = null, fattarih = null;
             int count = 0;
             DeleteImportTable();

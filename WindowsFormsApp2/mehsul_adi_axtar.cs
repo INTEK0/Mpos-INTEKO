@@ -1,14 +1,6 @@
-﻿using DevExpress.XtraEditors;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 using WindowsFormsApp2.Forms;
 using WindowsFormsApp2.Helpers.DB;
 
@@ -16,12 +8,12 @@ namespace WindowsFormsApp2
 {
     public partial class mehsul_adi_axtar : DevExpress.XtraEditors.XtraForm
     {
-        private readonly MEHSUL_ALISI_LAYOUT frm1;
+        private readonly fAddProduct _form;
         public static int x;
-        public mehsul_adi_axtar(int supplierId, MEHSUL_ALISI_LAYOUT frm)
+        public mehsul_adi_axtar(int supplierId, fAddProduct frm)
         {
             InitializeComponent();
-            frm1 = frm;
+            _form = frm;
             x = supplierId;
         }
 
@@ -73,7 +65,7 @@ namespace WindowsFormsApp2
         public static int tax;
         private void gridView1_RowCellClick(object sender, DevExpress.XtraGrid.Views.Grid.RowCellClickEventArgs e)
         {
-            frm1.mehsul_kod_axtar(m_ad, m_kod,m_alis_giymet,satis_giymeti,barkod,vahid,tax);
+            //_form.mehsul_kod_axtar(m_ad, m_kod,m_alis_giymet,satis_giymeti,barkod,vahid,tax);
             this.Close();
         }
 

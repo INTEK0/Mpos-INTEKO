@@ -14,7 +14,7 @@ namespace WindowsFormsApp2
         string delete_odenis = "DELETE_TECHIZATCI_ODENISI";
         string update_techizatc = "update_techizatci";
         string UPDATE_KATEGORIYA = "kategory_update";
-        string delete_excell_data = "dele_excell_import_data";
+        //string delete_excell_data = "dele_excell_import_data";
         string import_date = "bulk_insert";
 
         public void bulk_import_exc()

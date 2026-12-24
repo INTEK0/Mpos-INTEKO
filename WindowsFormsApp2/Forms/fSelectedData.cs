@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data.SqlClient;
+using WindowsFormsApp2.Entities;
 using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.DB;
 using static WindowsFormsApp2.Helpers.DB.DatabaseClasses;
@@ -12,8 +13,8 @@ namespace WindowsFormsApp2.Forms
     {
         private SelectedDataType _selectedData;
         private readonly TParent _parent;
-        private DbAccess.Entities.Customer _customer;
-        private DbAccess.Entities.SalePersonnel _salePersonnel;
+        private Customer _customer;
+        private SalePersonnel _salePersonnel;
         private Doctor _doctor;
         private Guarantor _zamin;
 
@@ -118,7 +119,7 @@ where IsActive = 1 AND IsDeleted = 0";
                     {
                         if (reader.Read())
                         {
-                            _customer = FormHelpers.MapReaderToObject<DbAccess.Entities.Customer>(reader);
+                            _customer = MapReaderToObject<Customer>(reader);
                         }
                     }
                 }
@@ -219,7 +220,7 @@ WHERE IsDeleted = 0 AND ZAMINLER_ID = @Id";
                     {
                         if (reader.Read())
                         {
-                            _salePersonnel = FormHelpers.MapReaderToObject<DbAccess.Entities.SalePersonnel>(reader);
+                            _salePersonnel = FormHelpers.MapReaderToObject<Entities.SalePersonnel>(reader);
                         }
                     }
                 }

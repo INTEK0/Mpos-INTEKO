@@ -8,6 +8,7 @@ using DevExpress.XtraCharts.Native;
 using DevExpress.XtraEditors;
 using Newtonsoft.Json;
 using RestSharp;
+using WindowsFormsApp2.Entities;
 using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.CacheData;
 using WindowsFormsApp2.Helpers.DB;
@@ -297,7 +298,7 @@ namespace WindowsFormsApp2.NKA
                                     $"Növbənin açılma vaxtı: {response.data.shiftOpenAtUtc}\n" +
                                     $"Növbənin bağlanma vaxtı: {response.data.createdAtUtc}");
 
-                    DbProsedures.InsertZReport(new DbAccess.Entities.CloseShiftReport
+                    DbProsedures.InsertZReport(new CloseShiftReport
                     {
                         Uuid = UUIDGenerateService.UUID,
                         OpenShiftDate = DateTime.Parse(response.data.shiftOpenAtUtc),
@@ -359,7 +360,7 @@ namespace WindowsFormsApp2.NKA
             }
         }
 
-        public static bool Sales(string ipAddress, string token, string proccessNo, decimal total, decimal cash, decimal card, decimal incomingSum, string cashier, DbAccess.Entities.Customer customer, Doctor doctor, DbAccess.Entities.SalePersonnel personel, string rrn = "")
+        public static bool Sales(string ipAddress, string token, string proccessNo, decimal total, decimal cash, decimal card, decimal incomingSum, string cashier, Customer customer, Doctor doctor, SalePersonnel personel, string rrn = "")
         {
             if (string.IsNullOrWhiteSpace(token))
             {

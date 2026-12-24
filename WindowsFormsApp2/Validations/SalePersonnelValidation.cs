@@ -1,9 +1,8 @@
-﻿using DbAccess.Entities;
-using FluentValidation;
+﻿using FluentValidation;
 
 namespace WindowsFormsApp2.Validations
 {
-    public class SalePersonnelValidation : AbstractValidator<SalePersonnel>
+    public class SalePersonnelValidation : AbstractValidator<Entities.SalePersonnel>
     {
         public SalePersonnelValidation()
         {

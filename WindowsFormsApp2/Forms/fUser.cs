@@ -2,8 +2,10 @@
 using System.Data;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
+using WindowsFormsApp2.Entities;
 using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.DB;
+using WindowsFormsApp2.Services;
 using WindowsFormsApp2.Validations;
 
 namespace WindowsFormsApp2.Forms
@@ -11,7 +13,7 @@ namespace WindowsFormsApp2.Forms
     public partial class fUser : DevExpress.XtraEditors.XtraForm
     {
         private int userId { get; set; }
-        private string password { get; set; }
+        private string Password { get; set; }
         public fUser()
         {
             InitializeComponent();
@@ -46,21 +48,6 @@ where
 
         private void bSave_Click(object sender, EventArgs e)
         {
-            if (chSaveMe.Checked)
-            {
-                Properties.Settings.Default.Username = tUsername.Text;
-                Properties.Settings.Default.Password = string.IsNullOrWhiteSpace(tPassword.Text) ? password : tPassword.Text.Trim();
-                Properties.Settings.Default.SaveMe = true;
-                Properties.Settings.Default.Save();
-            }
-            else
-            {
-                Properties.Settings.Default.Username = null;
-                Properties.Settings.Default.Password = null;
-                Properties.Settings.Default.SaveMe = false;
-                Properties.Settings.Default.Save();
-            }
-
             if (bSave.Text is "Yadda saxla")
             {
                 AddUser();
@@ -69,23 +56,23 @@ where
             {
                 EditUser();
             }
-
-
         }
 
         private void AddUser()
         {
             if (!UserValidation.ExistsUser(tUsername.Text.Trim()))
             {
-                DatabaseClasses.User user = new DatabaseClasses.User()
+                string passwordHash = PasswordHasherService.HashPassword(tPassword.Text.Trim());
+
+                User user = new User
                 {
                     Username = tUsername.Text.Trim(),
-                    Password = tPassword.Text.Trim(),
+                    PasswordHash = passwordHash,
                     NameSurname = tFullName.Text.Trim(),
                     Email = tEmail.Text.Trim(),
                     Phone = tPhone.Text.Trim(),
-                    IsAdmin = chAdmin.Checked == true ? true : false,
-                    PosSaleScreen = chCashierPos.Checked == true ? true : false,
+                    IsAdmin = chAdmin.Checked,
+                    PosSaleScreen = chCashierPos.Checked,
                     DateBirth = dateBirth.DateTime
                 };
 
@@ -122,7 +109,7 @@ where
 
         void AddRole(int userId)
         {
-            DatabaseClasses.UserRole role = new DatabaseClasses.UserRole();
+            Entities.UserRole role = new Entities.UserRole();
             role.UserId = userId;
             role.ProductAdd = chProductAdd.Checked;
             role.RefundProduct = chRefundProduct.Checked;
@@ -160,11 +147,11 @@ where
 
         private void EditUser()
         {
-            DatabaseClasses.User user = new DatabaseClasses.User()
+            User user = new User
             {
                 Id = userId,
                 Username = tUsername.Text.Trim(),
-                Password = string.IsNullOrWhiteSpace(tPassword.Text) ? password : tPassword.Text.Trim(),
+                Password = string.IsNullOrWhiteSpace(tPassword.Text) ? Password : tPassword.Text.Trim(),
                 NameSurname = tFullName.Text.Trim(),
                 IsAdmin = chAdmin.Checked == true ? true : false,
                 PosSaleScreen = chCashierPos.Checked == true ? true : false,
@@ -196,7 +183,7 @@ where
 
         void EditRole()
         {
-            DatabaseClasses.UserRole role = new DatabaseClasses.UserRole();
+            Entities.UserRole role = new Entities.UserRole();
             role.UserId = userId;
             role.ProductAdd = chProductAdd.Checked;
             role.RefundProduct = chRefundProduct.Checked;
@@ -340,7 +327,7 @@ where
             if (dr != null)
             {
                 userId = Convert.ToInt32(dr["Id"].ToString());
-                password = dr["Password"].ToString();
+                Password = dr["Password"].ToString();
 
                 var data = DbProsedures.GetUser(userId);
                 SelectUserDataLoad(data);
@@ -349,7 +336,7 @@ where
             }
         }
 
-        private void SelectUserDataLoad(DatabaseClasses.User user)
+        private void SelectUserDataLoad(Entities.User user)
         {
             tUsername.Text = user.Username;
             tFullName.Text = user.NameSurname;

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace DbAccess.Dtos.CloseShiftReportDto
+namespace WindowsFormsApp2.Dtos.CloseShiftReportDto
 {
     public class View_CloseShiftReport
     {

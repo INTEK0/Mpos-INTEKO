@@ -62,7 +62,7 @@ namespace WindowsFormsApp2.Forms
                     {
                         if (reader.Read())
                         {
-                            doctor = FormHelpers.MapReaderToObject<DatabaseClasses.Doctor>(reader);
+                            doctor = MapReaderToObject<DatabaseClasses.Doctor>(reader);
                         }
                     }
                 }

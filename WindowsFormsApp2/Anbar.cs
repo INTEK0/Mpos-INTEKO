@@ -313,7 +313,7 @@ namespace WindowsFormsApp2
       "  on fa.MAL_ALISI_DETAILS_ID = opl.mal_details_id and fa.WAREHOUSE_NAME = opl.WAREHOUSE_NAME )ty";
         public static int cnt;
         public static int cntmagaaza;
-        string qa1 = "SELECT count(*) FROM [dbo].[fn_MAGAZA_ANBAR_LOAD] ('') WHERE WAREHOUSE_ID=@pricepoint1";
+        //string qa1 = "SELECT count(*) FROM [dbo].[fn_MAGAZA_ANBAR_LOAD] ('') WHERE WAREHOUSE_ID=@pricepoint1";
         private int countmalmagaza(int a)
         {
             using (SqlConnection connection = new SqlConnection(Properties.Settings.Default.SqlCon))

@@ -5,33 +5,43 @@ using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.CacheData;
 using WindowsFormsApp2.Helpers.DB;
 using WindowsFormsApp2.Helpers.Messages;
+using WindowsFormsApp2.Models.Login;
+using WindowsFormsApp2.Services;
 using WindowsFormsApp2.Validations;
 
 namespace WindowsFormsApp2
 {
     public partial class avtorizasiya : DevExpress.XtraBars.FluentDesignSystem.FluentDesignForm
     {
+        private readonly LoginSettingsService _loginSettingsService;
+
+
         public avtorizasiya()
         {
             InitializeComponent();
-            textEdit1.Focus();
-        }
+            _loginSettingsService = new LoginSettingsService();
+            }
 
         private void avtorizasiya_Load(object sender, EventArgs e)
         {
+            LoginSettings settings = _loginSettingsService.Load();
+            textEdit1.Text = settings.Username; 
+            textEdit2.Text = settings.Password;
+            checkEdit1.Checked = settings.RememberMe;
+
             this.Hide();
             textEdit1.Focus();
-            if (Properties.Settings.Default.SaveMe is true)
-            {
-                string username = Properties.Settings.Default.Username;
-                string password = Properties.Settings.Default.Password;
-                if (!string.IsNullOrWhiteSpace(username) || !string.IsNullOrWhiteSpace(textEdit2.Text))
-                {
-                    textEdit1.Text = username;
-                    textEdit2.Text = password;
-                    bClose.PerformClick();
-                }
-            }
+            //if (Properties.Settings.Default.SaveMe is true)
+            //{
+            //    string username = Properties.Settings.Default.Username;
+            //    string password = Properties.Settings.Default.Password;
+            //    if (!string.IsNullOrWhiteSpace(username) || !string.IsNullOrWhiteSpace(textEdit2.Text))
+            //    {
+            //        textEdit1.Text = username;
+            //        textEdit2.Text = password;
+            //        bClose.PerformClick();
+            //    }
+            //}
         }
 
 
@@ -99,9 +109,18 @@ namespace WindowsFormsApp2
             {
                 Properties.Settings.Default.UserID = user.Id;
                 Properties.Settings.Default.Save();
+
                 FormHelpers.Log("Sistemə daxil oldu");
                 UserCacheService.User = user;
 
+                LoginSettings settings = new LoginSettings
+                {
+                    Username = textEdit1.Text.Trim(),
+                    Password = textEdit2.Text,
+                    RememberMe = checkEdit1.Checked
+                };
+
+                _loginSettingsService.Save(settings);
 
                 LicenseService.Instance.Start();
 

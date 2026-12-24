@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace DbAccess.Entities
+namespace WindowsFormsApp2.Entities
 {
     public class SalePersonnel
     {

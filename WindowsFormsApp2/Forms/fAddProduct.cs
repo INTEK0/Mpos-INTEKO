@@ -678,7 +678,7 @@ namespace WindowsFormsApp2.Forms
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return;
             }

@@ -1,4 +1,4 @@
-﻿namespace DbAccess.Entities.Base
+﻿namespace WindowsFormsApp2.Entities.Base
 {
     public abstract class BaseEntity
     {

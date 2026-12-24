@@ -34,12 +34,9 @@ namespace WindowsFormsApp2.Forms
         private BindingList<GridData> _data = new BindingList<GridData>();
         RepositoryItemTextEdit repositoryF3;
         RepositoryItemTextEdit repositoryF0;
-        private string _productName,
-                       _salePrice,
-                       _barcode,
-                       _supplierName;
+        private string _productName,_salePrice,_barcode,_supplierName;
 
-        private Bitmap _barcodeImage;
+        private Bitmap BarcodeImage;
 
         public fPrintBarcode()
         {

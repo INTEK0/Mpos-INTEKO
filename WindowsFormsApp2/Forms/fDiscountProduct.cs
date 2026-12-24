@@ -374,7 +374,7 @@ FROM @Result rs";
                                 if (reader.Read())
                                 {
 
-                                    _product = FormHelpers.MapReaderToObject<DiscountProduct>(reader);
+                                    _product = MapReaderToObject<DiscountProduct>(reader);
                                     _product.SalePrice = salePrice;
 
                                     var method = this.GetType().GetMethod("ReceiveData");

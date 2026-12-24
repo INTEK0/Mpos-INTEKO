@@ -2,7 +2,7 @@
 
 namespace WindowsFormsApp2.Validations
 {
-    public class CustomerValidation: AbstractValidator<DbAccess.Entities.Customer>
+    public class CustomerValidation: AbstractValidator<Entities.Customer>
     {
         public static readonly string NAMESURNAME_NOTNULLMESSAGE = "Ad, Soyad, Ata adı məlumatları doğru daxil edilmədi";
         public CustomerValidation()

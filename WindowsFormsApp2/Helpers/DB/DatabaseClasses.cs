@@ -208,50 +208,6 @@ namespace WindowsFormsApp2.Helpers.DB
             public byte[] ProductImage { get; set; }
         }
 
-        public class User
-        {
-            public int Id { get; set; }
-            public string Username { get; set; }
-            public string Password { get; set; }
-            public bool IsAdmin { get; set; }
-            public string NameSurname { get; set; }
-            public string Email { get; set; }
-            public string Phone { get; set; }
-            public string SvNo { get; set; }
-            public string Address { get; set; }
-            public DateTime DateBirth { get; set; }
-            public string BloodType { get; set; }
-            public bool PosSaleScreen { get; set; } = false;
-            public UserRole UserRole { get; set; }
-        }
-
-        public class UserRole
-        {
-            public int UserId { get; set; }
-            public bool ProductAdd { get; set; }
-            public bool RefundProduct { get; set; }
-            public bool ProductDelete { get; set; }
-            public bool ProductDiscount { get; set; }
-            public bool ProductBarcodePrint { get; set; }
-            public bool ScalesProductDownload { get; set; }
-            public bool Suppliers { get; set; }
-            public bool Customers { get; set; }
-            public bool BankSale { get; set; }
-            public bool Credit { get; set; }
-            public bool PosPrepayment { get; set; }
-            public bool PosSale { get; set; }
-            public bool PosRefund { get; set; }
-            public bool PosSalePriceEdit { get; set; }
-            public decimal? PosSalePriceLimit { get; set; }
-            public bool Report { get; set; }
-            public bool TerminalDelete { get; set; }
-            public bool Payments { get; set; }
-            public bool Users { get; set; }
-            public bool Backups { get; set; }
-            public bool Logs { get; set; }
-            public bool ScalesDelete { get; set; }
-        }
-
         public class Doctor
         {
             public int Id { get; set; }
@@ -410,7 +366,7 @@ namespace WindowsFormsApp2.Helpers.DB
 
         public class CreditMain
         {
-            public static User User { get; set; } = DbProsedures.GetUser();
+            public static Entities.User User { get; set; } = DbProsedures.GetUser();
             public string ProcessNo { get; set; }
             public string ContractNo { get; set; }
             public decimal OdenilenMebleg { get; set; }

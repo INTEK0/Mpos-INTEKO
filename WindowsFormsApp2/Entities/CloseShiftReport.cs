@@ -1,7 +1,7 @@
 ﻿using System;
-using DbAccess.Entities.Base;
+using WindowsFormsApp2.Entities.Base;
 
-namespace DbAccess.Entities
+namespace WindowsFormsApp2.Entities
 {
     public class CloseShiftReport : BaseEntity
     {

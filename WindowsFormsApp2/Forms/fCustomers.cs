@@ -7,6 +7,7 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using Newtonsoft.Json;
+using WindowsFormsApp2.Entities;
 using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.DB;
 using static WindowsFormsApp2.Helpers.FormHelpers;
@@ -16,7 +17,7 @@ namespace WindowsFormsApp2.Forms
     public partial class fCustomers<TParent> : BaseForm where TParent : BaseForm
     {
         private readonly TParent parentForm;
-        private DbAccess.Entities.Customer customer;
+        private Entities.Customer customer;
         private readonly string filePath = $@"{Application.StartupPath}\LocalFiles\GridColumnsSettings.json";
 
 
@@ -78,7 +79,7 @@ namespace WindowsFormsApp2.Forms
                     {
                         if (reader.Read())
                         {
-                            customer = FormHelpers.MapReaderToObject<DbAccess.Entities.Customer>(reader);
+                            customer = MapReaderToObject<Customer>(reader);
                         }
                     }
                 }

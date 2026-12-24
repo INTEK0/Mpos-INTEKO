@@ -18,7 +18,6 @@ namespace WindowsFormsApp2.Forms
     public partial class fCreditPay : DevExpress.XtraEditors.XtraForm
     {
         private string _unitId, _taxId, _productId, _creditMainId, _customerId;
-        private int index = 0;
         private CreditPayData _creditPayData;
         private readonly IpModel _terminal = UserCacheService.Terminal;
 

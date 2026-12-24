@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Web.Security;
 using System.Windows.Forms;
 using WindowsFormsApp2.App.Application;
+using WindowsFormsApp2.Entities;
 using WindowsFormsApp2.Helpers.CacheData;
 using WindowsFormsApp2.Helpers.Messages;
 using static DevExpress.Xpo.Helpers.AssociatedCollectionCriteriaHelper;
@@ -200,7 +201,7 @@ namespace WindowsFormsApp2.Helpers.DB
                 {
                     if (dr.Read())
                     {
-                        var user = FormHelpers.MapReaderToObject<User>(dr);
+                        var user = FormHelpers.MapReaderToObject<Entities.User>(dr);
                         user.UserRole = GetRole(userId);
                         return user;
                     }
@@ -211,17 +212,18 @@ namespace WindowsFormsApp2.Helpers.DB
 
         public static int InsertUser(User item)
         {
-            using (SqlConnection connection = new SqlConnection(DbHelpers.CurrentConnectionString))
+            string query = "userParol_insert";
+            try
             {
-                string query = "userParol_insert";
+                using (SqlConnection connection = new SqlConnection(DbHelpers.CurrentConnectionString))
                 using (SqlCommand cmd = new SqlCommand(query, connection))
                 {
                     cmd.CommandType = System.Data.CommandType.StoredProcedure;
                     SqlParameter param;
                     param = cmd.Parameters.Add("@login", SqlDbType.NVarChar, 100);
                     param.Value = item.Username;
-                    param = cmd.Parameters.Add("@parol", SqlDbType.NVarChar, 50);
-                    param.Value = item.Password;
+                    param = cmd.Parameters.Add("@parol", SqlDbType.NVarChar, -1);
+                    param.Value = item.PasswordHash;
                     param = cmd.Parameters.Add("@admin", SqlDbType.Bit);
                     param.Value = item.IsAdmin;
                     param = cmd.Parameters.Add("@AD", SqlDbType.NVarChar, 100);
@@ -246,6 +248,13 @@ namespace WindowsFormsApp2.Helpers.DB
                     return UserId;
                 }
             }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+           
+           
         }
 
         public static void UpdateUser(User item)
@@ -260,8 +269,8 @@ namespace WindowsFormsApp2.Helpers.DB
                     SqlParameter param;
                     param = cmd.Parameters.Add("@id", SqlDbType.Int);
                     param.Value = item.Id;
-                    param = cmd.Parameters.Add("@parol", SqlDbType.VarChar);
-                    param.Value = item.Password;
+                    param = cmd.Parameters.Add("@parol", SqlDbType.NVarChar);
+                    param.Value = item.PasswordHash;
                     param = cmd.Parameters.Add("@admin", SqlDbType.Bit);
                     param.Value = item.IsAdmin;
                     param = cmd.Parameters.Add("@AD", SqlDbType.NVarChar, 100);
@@ -283,19 +292,17 @@ namespace WindowsFormsApp2.Helpers.DB
 
         public static void DeleteUser(int userId)
         {
+            string query = "userParol_delete";
             using (SqlConnection connection = new SqlConnection(DbHelpers.CurrentConnectionString))
+            using (SqlCommand cmd = new SqlCommand(query, connection))
             {
-                string query = "userParol_delete";
-                using (SqlCommand cmd = new SqlCommand(query, connection))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    SqlParameter param;
-                    param = cmd.Parameters.Add("@userID", SqlDbType.Int);
-                    param.Value = userId;
-                    connection.Open();
-                    cmd.ExecuteNonQuery();
-                    DeleteRole(userId);
-                }
+                cmd.CommandType = CommandType.StoredProcedure;
+                SqlParameter param;
+                param = cmd.Parameters.Add("@userID", SqlDbType.Int);
+                param.Value = userId;
+                connection.Open();
+                cmd.ExecuteNonQuery();
+                DeleteRole(userId);
             }
         }
 
@@ -406,7 +413,7 @@ namespace WindowsFormsApp2.Helpers.DB
                     {
                         if (dr.Read())
                         {
-                            var data = FormHelpers.MapReaderToObject<UserRole>(dr);
+                            var data = FormHelpers.MapReaderToObject<Entities.UserRole>(dr);
                             return data;
                         }
                         return null;
@@ -1549,7 +1556,7 @@ FROM
             }
         }
 
-        public static int InsertCustomer(DbAccess.Entities.Customer data)
+        public static int InsertCustomer(Entities.Customer data)
         {
             string query = "INSERT_MUSTERI";
             using (SqlConnection connection = new SqlConnection(DbHelpers.CurrentConnectionString))
@@ -1666,7 +1673,7 @@ FROM
             }
         }
 
-        public static bool UpdateCustomer(DbAccess.Entities.Customer data)
+        public static bool UpdateCustomer(Entities.Customer data)
         {
             const string query = "UPDATE_MUSTERI";
             using (SqlConnection connection = new SqlConnection(DbHelpers.CurrentConnectionString))
@@ -3089,7 +3096,7 @@ VALUES (@CreditPayId, @RefundDate, @FiscalId, @ReceiptNo, @UserId);
 
         #region [.. SALE PERSONNEL ..]
 
-        public static int InsertSalePersonnel(DbAccess.Entities.SalePersonnel data)
+        public static int InsertSalePersonnel(SalePersonnel data)
         {
             string query = "INSERT_SalePersonel";
             try
@@ -3170,7 +3177,7 @@ VALUES (@CreditPayId, @RefundDate, @FiscalId, @ReceiptNo, @UserId);
 
         #region [.. CLOSE SHIFT REPORT ..]
 
-        public static void InsertZReport(DbAccess.Entities.CloseShiftReport data)
+        public static void InsertZReport(CloseShiftReport data)
         {
             string query = "INSERT_CloseShiftReport";
             try

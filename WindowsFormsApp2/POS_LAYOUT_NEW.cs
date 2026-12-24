@@ -24,6 +24,7 @@ using Microsoft.Owin.Hosting;
 using Microsoft.Win32;
 using Newtonsoft.Json.Linq;
 using RestSharp;
+using WindowsFormsApp2.Entities;
 using WindowsFormsApp2.Forms;
 using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.CacheData;
@@ -53,7 +54,7 @@ namespace WindowsFormsApp2
         private int za;
         private DataTable dt;
         private SqlDataAdapter da;
-        private User _user = DbProsedures.GetUser();
+        private Entities.User _user = DbProsedures.GetUser();
         private TeraziDTO _terezi = DbProsedures.GetTerezi();
         public string customer, customervoen, obyektkod, obyetname, obyektadres, nkamodel, nkanumber, nkarnumber, barkodsa, bankttnmd, bankttnminputdata;
         public string YekunMebleg, zdocument, nacilma, ndoc, firstDocNumber, lastDocNumber, saleCount, saleSum, saleCashSum, saleCashlessSum, salePrepaymentSum, saleCreditSum, saleBonusSum, saleVatAmounts, depositCount, moneyBackCount, moneyBackSum, moneyBackCashSum, moneyBackCashlessSum, moneyBackVatAmounts, vatPercent, vatPercentm, vatSuma, vatSumma, rno, sdocumentid, fissayi, gunfissayi, odenen, qaliq, edvdenazada1, edvhesap1, edvdenazada2, edvhesap2, deposita, withdrawa, nhtarix, depositSum;
@@ -65,8 +66,8 @@ namespace WindowsFormsApp2
         List<string> bankdizi = new List<string>();
         List<string> bankdizic = new List<string>();
         List<string> bankdizis = new List<string>();
-        private DbAccess.Entities.Customer _customer;
-        private DbAccess.Entities.SalePersonnel _salePersonnel;
+        private Entities.Customer _customer;
+        private Entities.SalePersonnel _salePersonnel;
         private Doctor _doctor;
         private List<DiscountProduct> _discountProducts = new List<DiscountProduct>();
 
@@ -82,6 +83,7 @@ namespace WindowsFormsApp2
             _lastSelectedButton = chSendToKassa.Checked
          ? chSendToKassa
          : chSendToPrinter;
+
             UUIDGenerateService.Refreshid();
             tUsername.Text = _user?.NameSurname;
             textEdit2.Text = DateTime.Now.ToShortDateString();
@@ -2844,7 +2846,7 @@ group by
 
         public override void ReceiveData<T>(T data)
         {
-            if (data is DbAccess.Entities.Customer customer)
+            if (data is Entities.Customer customer)
             {
                 _customer = customer;
                 //tCustomer.Text = $"{customer?.Name} {customer?.Surname} - ({customer?.DateBirth.ToString("dd.MM.yyyy")})";
@@ -2857,7 +2859,7 @@ group by
 
                 //tDoctor.Text = doctor?.NameSurname;
             }
-            else if (data is DbAccess.Entities.SalePersonnel salePersonnel)
+            else if (data is SalePersonnel salePersonnel)
             {
                 _salePersonnel = salePersonnel;
                 chSalePersonnel.Text = $"Satıcı: {salePersonnel?.FullName}";

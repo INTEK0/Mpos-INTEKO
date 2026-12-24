@@ -90,12 +90,12 @@ namespace WindowsFormsApp2
             dateEdit4.DateTime = DatetimeService.CurrentDateTime;
         }
 
-        private async void gridView1_DoubleClick(object sender, EventArgs e)
+        private void gridView1_DoubleClick(object sender, EventArgs e)
         {
-            await GetProduct();
+            GetProduct();
         }
 
-        private async Task GetProduct()
+        private void GetProduct()
         {
             string supplierName = gridView1.GetFocusedRowCellValue("SupplierName")?.ToString() ?? "Yoxdur";
             string name = gridView1.GetFocusedRowCellValue("ProductName")?.ToString() ?? "Yoxdur";

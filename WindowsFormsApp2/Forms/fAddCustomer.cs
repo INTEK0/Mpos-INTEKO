@@ -2,7 +2,6 @@
 using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.DB;
 using WindowsFormsApp2.Validations;
-using static WindowsFormsApp2.Helpers.DB.DatabaseClasses;
 
 namespace WindowsFormsApp2.Forms
 {
@@ -59,7 +58,7 @@ namespace WindowsFormsApp2.Forms
                 return;
             }
 
-            var customer = new DbAccess.Entities.Customer();
+            var customer = new Entities.Customer();
             customer.ProccessNo = tProccessNo.Text;
             customer.CompanyName = tCompanyName.Text.Trim();
             customer.Voen = tVoen.Text.Trim();
@@ -126,7 +125,7 @@ namespace WindowsFormsApp2.Forms
                 return;
             }
 
-            var customer = new DbAccess.Entities.Customer();
+            var customer = new Entities.Customer();
             customer.CustomerID = Convert.ToInt32(lCustomerID.Text);
             customer.ProccessNo = tProccessNo.Text;
             customer.CompanyName = tCompanyName.Text.Trim();
@@ -178,7 +177,7 @@ namespace WindowsFormsApp2.Forms
 
         public override void ReceiveData<T>(T data)
         {
-            if (data is DbAccess.Entities.Customer customer)
+            if (data is Entities.Customer customer)
             {
                 lCustomerID.Text = customer.CustomerID.ToString();
                 tProccessNo.Text = customer.ProccessNo;

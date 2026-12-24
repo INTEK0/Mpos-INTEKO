@@ -33,7 +33,7 @@ namespace WindowsFormsApp2.Forms
             try
             {
                 decimal bonusPercantage = Convert.ToDecimal(tBonusPercantage.Text);
-                var item = new DbAccess.Entities.SalePersonnel
+                var item = new Entities.SalePersonnel
                 {
                     FullName = tNameSurname.Text.Trim(),
                     DateBirth = dateBirth.DateTime,

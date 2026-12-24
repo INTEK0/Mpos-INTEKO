@@ -1,4 +1,5 @@
-﻿using WindowsFormsApp2.Helpers;
+﻿using WindowsFormsApp2.Entities;
+using WindowsFormsApp2.Helpers;
 using WindowsFormsApp2.Helpers.DB;
 using static WindowsFormsApp2.Helpers.DB.DatabaseClasses;
 
@@ -18,8 +19,8 @@ public static class DTOs
         public decimal IncomingSum { get; set; } //Ödənilən
         public decimal Balance { get; set; } //qalıq
         public string Cashier { get; set; }
-        public DbAccess.Entities.Customer Customer { get; set; }
-        public DbAccess.Entities.SalePersonnel personel { get; set; }
+        public Customer Customer { get; set; }
+        public SalePersonnel personel { get; set; }
         public Doctor Doctor { get; set; }
         public string Rrn { get; set; } = string.Empty;
         public string BankTransactionId { get; set; }

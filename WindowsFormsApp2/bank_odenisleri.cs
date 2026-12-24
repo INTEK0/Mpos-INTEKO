@@ -71,7 +71,7 @@ GROUP BY
         /// Deaktiv edilib
         /// </summary>
         /// <param name="paramValue"></param>
-        private async void getsum(int paramValue)
+        private void getsum(int paramValue)
         {
             //var debt = await DbProsedures.GET_SupplierTotalDebt(paramValue);
             //textEdit14.Text = debt.totalAmount.ToString("N2");

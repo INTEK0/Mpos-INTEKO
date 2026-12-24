@@ -323,6 +323,13 @@
     <Compile Include="bank_odenisleri.Designer.cs">
       <DependentUpon>bank_odenisleri.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dtos\CloseShiftReportDto\View_CloseShiftReport.cs" />
+    <Compile Include="Entities\Base\BaseEntity.cs" />
+    <Compile Include="Entities\CloseShiftReport.cs" />
+    <Compile Include="Entities\Customer.cs" />
+    <Compile Include="Entities\SalePersonnel.cs" />
+    <Compile Include="Entities\User.cs" />
+    <Compile Include="Entities\UserRole.cs" />
     <Compile Include="Forms\fAddCustomer.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -775,12 +782,6 @@
     <Compile Include="IZAHLI_MEHSUL_SATISI.Designer.cs">
       <DependentUpon>IZAHLI_MEHSUL_SATISI.cs</DependentUpon>
     </Compile>
-    <Compile Include="kategoriyalar.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="kategoriyalar.Designer.cs">
-      <DependentUpon>kategoriyalar.cs</DependentUpon>
-    </Compile>
     <Compile Include="KREDITODENISHESABAT1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -810,12 +811,6 @@
     </Compile>
     <Compile Include="mehsul_adi_axtar.Designer.cs">
       <DependentUpon>mehsul_adi_axtar.cs</DependentUpon>
-    </Compile>
-    <Compile Include="MEHSUL_ALISI_LAYOUT.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="MEHSUL_ALISI_LAYOUT.Designer.cs">
-      <DependentUpon>MEHSUL_ALISI_LAYOUT.cs</DependentUpon>
     </Compile>
     <Compile Include="MEHSUL_ALIS_HESABATI.cs">
       <SubType>Form</SubType>
@@ -847,6 +842,7 @@
     <Compile Include="MEHSUL_MALIYET_HESABAT.Designer.cs">
       <DependentUpon>MEHSUL_MALIYET_HESABAT.cs</DependentUpon>
     </Compile>
+    <Compile Include="Models\Login\LoginSettings.cs" />
     <Compile Include="MUSTERIAXTARKREDIT.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -939,12 +935,6 @@
     <Compile Include="Reports\printXezerClinic.Designer.cs">
       <DependentUpon>printXezerClinic.cs</DependentUpon>
     </Compile>
-    <Compile Include="RibbonForm1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="RibbonForm1.designer.cs">
-      <DependentUpon>RibbonForm1.cs</DependentUpon>
-    </Compile>
     <Compile Include="SearchKrediOdeme_LAYOUT.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -958,6 +948,8 @@
       <DependentUpon>SearchTechizatci_LAYOUT.cs</DependentUpon>
     </Compile>
     <Compile Include="Services\DatetimeService.cs" />
+    <Compile Include="Services\LoginSettingsService.cs" />
+    <Compile Include="Services\PasswordHasherService.cs" />
     <Compile Include="store_.cs" />
     <Compile Include="TECHIZATCIKREDIT.cs">
       <SubType>Form</SubType>
@@ -982,12 +974,6 @@
     </Compile>
     <Compile Include="TECHIZATCI_SEC.Designer.cs">
       <DependentUpon>TECHIZATCI_SEC.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TECIZATCI_LAYOUT.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="TECIZATCI_LAYOUT.Designer.cs">
-      <DependentUpon>TECIZATCI_LAYOUT.cs</DependentUpon>
     </Compile>
     <Compile Include="UMUMI_SATIS_HESABATI.cs">
       <SubType>Form</SubType>
@@ -1108,12 +1094,6 @@
     </Compile>
     <Compile Include="TECHIZATCI_ODENISI.Designer.cs">
       <DependentUpon>TECHIZATCI_ODENISI.cs</DependentUpon>
-    </Compile>
-    <Compile Include="USERQEYDIYYAT_LAYOUT.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="USERQEYDIYYAT_LAYOUT.Designer.cs">
-      <DependentUpon>USERQEYDIYYAT_LAYOUT.cs</DependentUpon>
     </Compile>
     <Compile Include="Validations\CompanyValidation.cs" />
     <Compile Include="Validations\CreditValidation.cs" />
@@ -1395,9 +1375,6 @@
     <EmbeddedResource Include="kart.resx">
       <DependentUpon>kart.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="kategoriyalar.resx">
-      <DependentUpon>kategoriyalar.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="KREDITODENISHESABAT1.resx">
       <DependentUpon>KREDITODENISHESABAT1.cs</DependentUpon>
     </EmbeddedResource>
@@ -1415,9 +1392,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="mehsul_adi_axtar.resx">
       <DependentUpon>mehsul_adi_axtar.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="MEHSUL_ALISI_LAYOUT.resx">
-      <DependentUpon>MEHSUL_ALISI_LAYOUT.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MEHSUL_ALIS_HESABATI.resx">
       <DependentUpon>MEHSUL_ALIS_HESABATI.cs</DependentUpon>
@@ -1502,9 +1476,6 @@
     <EmbeddedResource Include="Reports\printXezerClinic.resx">
       <DependentUpon>printXezerClinic.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="RibbonForm1.resx">
-      <DependentUpon>RibbonForm1.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="GAIME_SATIS_DETAILS.resx">
       <DependentUpon>GAIME_SATIS_DETAILS.cs</DependentUpon>
     </EmbeddedResource>
@@ -1532,14 +1503,8 @@
     <EmbeddedResource Include="TECHIZATCI_SEC.resx">
       <DependentUpon>TECHIZATCI_SEC.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="TECIZATCI_LAYOUT.resx">
-      <DependentUpon>TECIZATCI_LAYOUT.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="UMUMI_SATIS_HESABATI.resx">
       <DependentUpon>UMUMI_SATIS_HESABATI.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="USERQEYDIYYAT_LAYOUT.resx">
-      <DependentUpon>USERQEYDIYYAT_LAYOUT.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ZAMINKREDIT.resx">
       <DependentUpon>ZAMINKREDIT.cs</DependentUpon>
@@ -1949,10 +1914,6 @@
     <None Include="Resources\Mpos_Logo_Text.png" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\DbAccess\DbAccess.csproj">
-      <Project>{fa649070-8782-4e10-9b07-fd78de23265a}</Project>
-      <Name>DbAccess</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Licence\Licence.csproj">
       <Project>{60b454b3-dabf-49af-a4a8-8e804d9ebbc2}</Project>
       <Name>Licence</Name>

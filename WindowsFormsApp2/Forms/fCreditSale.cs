@@ -23,9 +23,9 @@ namespace WindowsFormsApp2.Forms
 {
     public partial class fCreditSale : BaseForm
     {
-        private readonly DatabaseClasses.User _user = DbProsedures.GetUser();
+        private readonly Entities.User _user = DbProsedures.GetUser();
         private readonly FormHelpers.IpModel _terminal = UserCacheService.Terminal;
-        private DbAccess.Entities.Customer _customer;
+        private Entities.Customer _customer;
         private Guarantor _guarantor;
         private string productId = "0";
         private string taxId = "";
@@ -59,7 +59,7 @@ namespace WindowsFormsApp2.Forms
 
         public override void ReceiveData<T>(T data)
         {
-            if (data is DbAccess.Entities.Customer customer)
+            if (data is Entities.Customer customer)
             {
                 _customer = customer;
                 tCustomerName.Text = $"{customer.Name} {customer.Surname} {customer.FatherName}";

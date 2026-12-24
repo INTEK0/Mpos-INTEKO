@@ -167,7 +167,7 @@ INSERT INTO SelectedCustomers (CustomerId,CreatedUserId) VALUES (@CustomerId,@Us
 
                         return customerId;
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //0 gələrsə error versin APİ tərəfə mesaj göndər - Null references əlavə etmək olar
                         transaction.Rollback();

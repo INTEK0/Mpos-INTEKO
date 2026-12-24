@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using WindowsFormsApp2.Helpers;
@@ -7,9 +8,6 @@ using WindowsFormsApp2.Helpers.DB;
 using WindowsFormsApp2.NKA;
 using WindowsFormsApp2.Services;
 using static WindowsFormsApp2.Helpers.Enums;
-using DbAccess.Entities;
-using DbAccess.Dtos.CloseShiftReportDto;
-using System.Collections.Generic;
 
 namespace WindowsFormsApp2.Forms
 {
@@ -44,7 +42,7 @@ namespace WindowsFormsApp2.Forms
         WHERE CloseShiftDate >= @date1
         AND CloseShiftDate < @date2";
 
-            List<View_CloseShiftReport> data = new List<View_CloseShiftReport>();
+            List<Dtos.CloseShiftReportDto.View_CloseShiftReport> data = new List<Dtos.CloseShiftReportDto.View_CloseShiftReport>();
 
             using (SqlConnection connection = new SqlConnection(DbHelpers.CurrentConnectionString))
             using (SqlCommand command = new SqlCommand(query, connection))
@@ -58,7 +56,7 @@ namespace WindowsFormsApp2.Forms
                 {
                     while (reader.Read())
                     {
-                        data.Add(new View_CloseShiftReport
+                        data.Add(new Dtos.CloseShiftReportDto.View_CloseShiftReport
                         {
                             Id = Convert.ToInt32(reader["Id"]),
                             Uuid = reader["Uuid"]?.ToString(),
@@ -84,7 +82,7 @@ namespace WindowsFormsApp2.Forms
             string url = UserCacheService.Terminal.Ip;
             string model = UserCacheService.Terminal.Model;
 
-            var selectData = gridView1.GetFocusedRow() as View_CloseShiftReport;
+            var selectData = gridView1.GetFocusedRow() as Dtos.CloseShiftReportDto.View_CloseShiftReport;
 
             if (selectData != null)
             {

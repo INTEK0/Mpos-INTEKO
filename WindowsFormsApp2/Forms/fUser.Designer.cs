@@ -109,6 +109,7 @@
             this.chPosRefund = new DevExpress.XtraEditors.CheckEdit();
             this.chBankSale = new DevExpress.XtraEditors.CheckEdit();
             this.chPosSalePriceEdit = new DevExpress.XtraEditors.CheckEdit();
+            this.chCashierPos = new DevExpress.XtraEditors.CheckEdit();
             this.chCashier = new DevExpress.XtraEditors.CheckEdit();
             this.chAdmin = new DevExpress.XtraEditors.CheckEdit();
             this.bCancel = new DevExpress.XtraEditors.SimpleButton();
@@ -129,7 +130,6 @@
             this.bEditUser = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
             this.gridColumn9 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.bDeleteUser = new DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit();
-            this.chCashierPos = new DevExpress.XtraEditors.CheckEdit();
             ((System.ComponentModel.ISupportInitialize)(this.tabPane1)).BeginInit();
             this.tabPane1.SuspendLayout();
             this.tabNavigationPage1.SuspendLayout();
@@ -174,6 +174,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.chPosRefund.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chBankSale.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chPosSalePriceEdit.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chCashierPos.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chCashier.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chAdmin.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tablePanel1)).BeginInit();
@@ -183,7 +184,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.bDetailRole)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bEditUser)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bDeleteUser)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.chCashierPos.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // tabPane1
@@ -249,6 +249,7 @@
             this.chSaveMe.TabIndex = 26;
             this.chSaveMe.TabStop = false;
             this.chSaveMe.Tag = "All";
+            this.chSaveMe.Visible = false;
             // 
             // dateBirth
             // 
@@ -778,6 +779,20 @@
             this.chPosSalePriceEdit.TabStop = false;
             this.chPosSalePriceEdit.Tag = "All";
             // 
+            // chCashierPos
+            // 
+            this.chCashierPos.Location = new System.Drawing.Point(16, 70);
+            this.chCashierPos.Name = "chCashierPos";
+            this.chCashierPos.Properties.AllowFocused = false;
+            this.chCashierPos.Properties.AutoWidth = true;
+            this.chCashierPos.Properties.Caption = "Kassir (POS)";
+            this.chCashierPos.Properties.RadioGroupIndex = 1;
+            this.chCashierPos.Size = new System.Drawing.Size(110, 22);
+            this.chCashierPos.TabIndex = 2;
+            this.chCashierPos.TabStop = false;
+            this.chCashierPos.Tag = "All";
+            this.chCashierPos.CheckedChanged += new System.EventHandler(this.chCashierPos_CheckedChanged);
+            // 
             // chCashier
             // 
             this.chCashier.Location = new System.Drawing.Point(16, 42);
@@ -1060,20 +1075,6 @@
             this.bDeleteUser.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor;
             this.bDeleteUser.ButtonClick += new DevExpress.XtraEditors.Controls.ButtonPressedEventHandler(this.bDeleteUser_ButtonClick);
             // 
-            // chCashierPos
-            // 
-            this.chCashierPos.Location = new System.Drawing.Point(16, 70);
-            this.chCashierPos.Name = "chCashierPos";
-            this.chCashierPos.Properties.AllowFocused = false;
-            this.chCashierPos.Properties.AutoWidth = true;
-            this.chCashierPos.Properties.Caption = "Kassir (POS)";
-            this.chCashierPos.Properties.RadioGroupIndex = 1;
-            this.chCashierPos.Size = new System.Drawing.Size(110, 22);
-            this.chCashierPos.TabIndex = 2;
-            this.chCashierPos.TabStop = false;
-            this.chCashierPos.Tag = "All";
-            this.chCashierPos.CheckedChanged += new System.EventHandler(this.chCashierPos_CheckedChanged);
-            // 
             // fUser
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -1135,6 +1136,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.chPosRefund.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chBankSale.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chPosSalePriceEdit.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chCashierPos.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chCashier.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chAdmin.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tablePanel1)).EndInit();
@@ -1145,7 +1147,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.bDetailRole)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bEditUser)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bDeleteUser)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.chCashierPos.Properties)).EndInit();
             this.ResumeLayout(false);
 
         }
