@@ -147,11 +147,23 @@ where
 
         private void EditUser()
         {
+            string passwordHash;
+            if (string.IsNullOrWhiteSpace(tPassword.Text))
+            {
+                passwordHash = PasswordHasherService.HashPassword(Password);
+            }
+            else
+            {
+                passwordHash = PasswordHasherService.HashPassword(tPassword.Text.Trim());
+            }
+
+     
+
             User user = new User
             {
                 Id = userId,
                 Username = tUsername.Text.Trim(),
-                Password = string.IsNullOrWhiteSpace(tPassword.Text) ? Password : tPassword.Text.Trim(),
+                PasswordHash = passwordHash,
                 NameSurname = tFullName.Text.Trim(),
                 IsAdmin = chAdmin.Checked == true ? true : false,
                 PosSaleScreen = chCashierPos.Checked == true ? true : false,
